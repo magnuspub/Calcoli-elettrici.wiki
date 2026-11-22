@@ -4,6 +4,8 @@ Dalla più recente. Tra parentesi le versioni delle altre due pagine, quando cam
 
 | Versione | Che cosa cambia |
 |---|---|
+| 0.2.11 | **Diagramma dell'andamento della corrente di cortocircuito**; il report del distributore si importa anche dalla scheda Sorgente: una sola importazione compila la rete e i limiti di Protezioni MT |
+| 0.2.10 | Torna l'icona semplice, linea spezzata bianca su fondo pieno |
 | 0.2.9 | **Guasto BT visto dal lato MT**: la verifica del cavo al secondario e il guasto minimo BT di Protezioni MT considerano il fase-terra (e il bifase con Yyn e Dzn) con il fattore del gruppo del trasformatore |
 | 0.2.8 | **Coordinamento protezioni BT riordinato**: tipo e regolazioni dei dispositivi scelti accanto alle curve (in Impianto restano nome e posizione); un solo gruppo di comandi per spunto, inserzione e tempo massimo; tratteggi uguali in tutti i grafici |
 | 0.2.7 | **Cavo al secondario del trasformatore** verificato con il dispositivo a monte (fusibile, interruttore o protezione MT) |

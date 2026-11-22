@@ -18,7 +18,7 @@ Riferimenti: **CEI 0-16** e **IEC 60255-151**.
 
 - **Tensione della rete MT**: lasciata vuota segue la sorgente dell'impianto. Tutte le curve dei grafici (trasformatori, fusibili, interruttori) sono riportate a questa tensione.
 - **Limiti delle soglie** di fase e di terra, **tarature 67N** richieste (U0 in volt primari, I0, settore, tempo) e **tempo di eliminazione del guasto a terra**.
-- **Importazione del report «Tarature Impianti»** in PDF del distributore: compila questi dati leggendo solo i valori tecnici.
+- **Importazione del report «Tarature Impianti»** in PDF del distributore: compila questi dati leggendo solo i valori tecnici. La stessa importazione compila anche la sorgente nel modulo [Impianto](Impianto): tensione, I″k massima e minima.
 
 ## Direzionale di terra 67N
 

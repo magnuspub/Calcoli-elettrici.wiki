@@ -33,6 +33,20 @@ Ogni parte si può escludere con l'interruttore «includi»: si calcola così an
 - **metodo B**: i p = 1,15·κ·√2·I″k, limitato a 1,8 (BT) e 2,0 (MT). Il fattore 1,15 si applica solo se almeno un ramo in parallelo ha R/X ≥ 0,3 (IEC 60909-0, 8.1.2 b);
 - **metodo C**: frequenza equivalente 20 Hz, più aderente e in genere leggermente più alto.
 
+## Andamento della corrente di cortocircuito
+
+Sotto la scheda del sistema c'è il diagramma dell'onda di cortocircuito nel punto scelto, sul modello della Figura 1 della IEC 60909-0, costruito con i risultati:
+
+- la **corrente** i(t), somma della componente alternata e della componente continua;
+- gli **inviluppi** superiore e inferiore;
+- la **componente continua** i_DC, che parte da A = √2·I″k e si smorza;
+- le quote **2√2·I″k**, **ip** e **A** a sinistra e **2√2·Ik** a destra;
+- il **valore efficace della componente alternata**, da I″k a Ik, e la **corrente termica equivalente Ith** sulla durata Tk;
+- sotto il grafico i valori: I″k, A, ip con il suo istante, κ, R/X, costante di tempo della componente continua, Ib, i_DC a t min, Ik, Ith, periodo;
+- con i motori, l'istante **t min** in cui la componente alternata vale Ib.
+
+Lontano dai generatori la componente alternata è costante; con i motori scende da I″k a Ik. Lo smorzamento della componente continua è scelto in modo che il primo picco sia la corrente di picco ip calcolata. È uno schema: nelle reti reali l'andamento può essere diverso. Passando con il puntatore si leggono tempo e corrente; con il doppio clic il grafico si apre in un'altra finestra.
+
 ## Sorgente — rete a monte
 
 Si inserisce la potenza **S″kQ** o la corrente **I″kQ** di cortocircuito al punto di consegna, con la tensione nominale della rete e il rapporto R/X. Si possono indicare anche i valori **minimi**, per le correnti minime.

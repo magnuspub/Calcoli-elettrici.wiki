@@ -8,7 +8,7 @@ I componenti sono collegati **in sequenza**, nell'ordine in cui la corrente li a
 
 | Scheda | Che cosa si indica |
 |---|---|
-| **Sorgente di alimentazione** | Rete a monte (potenza o corrente di cortocircuito, tensione, R/X) e il suo cavo fino all'impianto |
+| **Sorgente di alimentazione** | Rete a monte (potenza o corrente di cortocircuito, tensione, R/X) e il suo cavo fino all'impianto. Con fornitura MT i dati della rete si importano dal report «Tarature Impianti» del distributore (PDF): tensione, I″k massima e I″k minima, la più bassa tra «trifase minima» e «convenzionale»; i valori già scritti sono sostituiti e il messaggio dice quali erano |
 | **Trasformatori** | Uno o più trasformatori in parallelo, con il cavo dedicato a monte; dati di inserzione (k, τ) |
 | **Linee e cavi** | I tratti in serie a valle: materiale, sezione, lunghezza, conduttori in parallelo, sezione N/PE |
 | **Motori** | I motori asincroni alla fine della sequenza: contributo al cortocircuito e spunto |
