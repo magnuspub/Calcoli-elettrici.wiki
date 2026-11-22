@@ -21,6 +21,8 @@ Il programma individua i **punti** in cui si può calcolare il guasto: punto di 
 
 ## Fusibili e interruttori
 
+Come le altre schede, anche Fusibili e Interruttori hanno la levetta **«includi»**: spenta, l'elenco resta scritto ma i dispositivi sono esclusi da tutti i calcoli (Coordinamento BT, Protezioni MT, scelta del quadro derivato).
+
 Si aggiungono con **+ aggiungi** e si tolgono con la ✕ (fino a otto per tipo, da A a H). Ogni dispositivo ha:
 
 - un nome facoltativo, che compare nelle legende;

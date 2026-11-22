@@ -44,6 +44,10 @@ La corrente nella fase MT più carica, rispetto a quella del cavo riportata con 
 
 Per questo il guasto fase-terra è spesso il più gravoso: il cavo porta tutta la corrente, il dispositivo a monte ne vede una parte e interviene più tardi. Lo stesso criterio sceglie il «guasto minimo BT riportato al primario» copiato in [Protezioni MT](Protezioni-MT).
 
+## Mostrare o nascondere le curve
+
+Le levette «mostra i fusibili nei grafici» e «mostra gli interruttori nei grafici» tolgono solo le curve dai grafici: risultati e verifiche restano. Per escludere i dispositivi dai calcoli si usa «includi» nelle schede Fusibili e Interruttori del modulo [Impianto](Impianto).
+
 ## Scelta e regolazione accanto alle curve
 
 I dispositivi si **aggiungono** nel modulo [Impianto](Impianto), con un nome e la posizione. **Il tipo e le regolazioni si scelgono qui**, in un riquadro per dispositivo accanto al grafico tempo-corrente (sotto, sugli schermi stretti): famiglia e taglia per i fusibili; serie, esecuzione, taglia e regolazioni (Ir, tr, curva, Isd, tsd, I²t, Ii) per gli interruttori. Le curve si aggiornano a ogni scelta. Ogni riquadro si può chiudere.

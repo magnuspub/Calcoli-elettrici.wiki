@@ -4,6 +4,7 @@ Dalla più recente. Tra parentesi le versioni delle altre due pagine, quando cam
 
 | Versione | Che cosa cambia |
 |---|---|
+| 0.2.12 | «includi» anche sulle schede Fusibili e Interruttori del modulo Impianto; nel Coordinamento BT le levette mostrano o nascondono solo le curve |
 | 0.2.11 | **Diagramma dell'andamento della corrente di cortocircuito**; il report del distributore si importa anche dalla scheda Sorgente: una sola importazione compila la rete e i limiti di Protezioni MT |
 | 0.2.10 | Torna l'icona semplice, linea spezzata bianca su fondo pieno |
 | 0.2.9 | **Guasto BT visto dal lato MT**: la verifica del cavo al secondario e il guasto minimo BT di Protezioni MT considerano il fase-terra (e il bifase con Yyn e Dzn) con il fattore del gruppo del trasformatore |
