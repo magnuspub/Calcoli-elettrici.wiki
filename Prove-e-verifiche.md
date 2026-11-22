@@ -8,7 +8,7 @@ Stanno in `prove/` nel repository.
 
 | File | Che cos'è |
 |---|---|
-| `casi/` | 112 casi campione nel formato di «Salva tutto» |
+| `casi/` | 114 casi campione nel formato di «Salva tutto» |
 | `riferimento.json` | i risultati della versione di riferimento, più l'impronta della banca dati |
 | `prova.py` | apre ogni caso nel programma, raccoglie i risultati e li confronta |
 | `impronta.js` | che cosa viene raccolto da ogni modulo |
@@ -16,7 +16,7 @@ Stanno in `prove/` nel repository.
 | `genera_casi.py` | come sono stati costruiti i casi |
 | `LEGGIMI.md` | la spiegazione completa |
 
-I casi coprono tutti i moduli: 44 di cortocircuito, 11 di fusibili, 13 di interruttori, 7 di coordinamento delle protezioni BT, 20 di protezioni MT, 4 di verifica quadro, 5 di guasto a terra MT, 3 di relazioni rapide, 5 di rischio da fulmine. Diversi casi sono stati salvati con versioni vecchie, così riaprirli prova anche la compatibilità dei file.
+I casi coprono tutti i moduli: 44 di cortocircuito, 11 di fusibili, 13 di interruttori, 9 di coordinamento delle protezioni BT, 20 di protezioni MT, 4 di verifica quadro, 5 di guasto a terra MT, 3 di relazioni rapide, 5 di rischio da fulmine. Diversi casi sono stati salvati con versioni vecchie, così riaprirli prova anche la compatibilità dei file.
 
 ### Che cosa viene confrontato
 

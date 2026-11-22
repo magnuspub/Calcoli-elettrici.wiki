@@ -27,10 +27,22 @@ Tutto è riportato alla **stessa tensione**, quella del primo interruttore (o de
 - **Tempo di intervento** alla corrente massima e alla minima, e confronto con il tempo massimo di interruzione.
 - **Picco lasciato passare** e soglia dei 17 kA dell'esenzione IEC 61439.
 - **Cavo protetto**: K²S² ≥ I²t. Il cavo è il tratto che parte dalla posizione del dispositivo; K viene da materiale e isolante (115 Cu/PVC, 143 Cu/EPR-XLPE, 76 Al/PVC, 94 Al/EPR-XLPE).
-- **Cavo al secondario del trasformatore** (tra il secondario e le sbarre), per i dispositivi a monte del trasformatore: guasto massimo e minimo sulle sbarre, corrente riportata al primario per leggere il tempo sulla curva, energia riportata al secondario (× rapporto al quadrato) e confrontata con K²S². Se il dispositivo non interviene, il cavo è segnalato come non protetto.
+- **Cavo al secondario del trasformatore** (tra il secondario e le sbarre), per i dispositivi a monte del trasformatore: guasto sulle sbarre trifase massimo e minimo e, se è compilato il conduttore N/PE, fase-terra minimo (con Yyn e Dzn anche bifase minimo); corrente riportata al primario per leggere il tempo sulla curva, energia riportata al secondario (× rapporto al quadrato) e confrontata con K²S². Se il dispositivo non interviene, il cavo è segnalato come non protetto.
 - **Avviamento dei motori**: il dispositivo non deve intervenire durante lo spunto, riportato alla sua tensione.
 - **Inserzione del trasformatore**, per i dispositivi ai suoi capi: margine rispetto all'inviluppo I(t) = k·In/√2·e^(−t/τ).
 - **Protezione del trasformatore** da parte dell'interruttore: sovraccarico e tenuta termica per 2 s.
+
+## Come il dispositivo a monte vede il guasto in bassa tensione
+
+La corrente nella fase MT più carica, rispetto a quella del cavo riportata con il rapporto di targa, dipende dal tipo di guasto e dal gruppo del trasformatore:
+
+| Guasto sulle sbarre BT | Dyn | Yyn, Dzn |
+|---|---|---|
+| Trifase | 1 | 1 |
+| Bifase | 2/√3 (quanto il trifase) | 1 |
+| Fase-terra | 1/√3 | 2/3 |
+
+Per questo il guasto fase-terra è spesso il più gravoso: il cavo porta tutta la corrente, il dispositivo a monte ne vede una parte e interviene più tardi. Lo stesso criterio sceglie il «guasto minimo BT riportato al primario» copiato in [Protezioni MT](Protezioni-MT).
 
 ## Scelta e regolazione accanto alle curve
 
