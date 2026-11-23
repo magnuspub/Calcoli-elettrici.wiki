@@ -9,7 +9,7 @@
 - [Cortocircuito](Cortocircuito)
 - [Protezioni MT](Protezioni-MT)
 - [Guasto a terra MT](Guasto-a-terra-MT)
-- [Coordinamento protezioni BT](Coordinamento-protezioni-BT)
+- [Coordinamento protezioni](Coordinamento-protezioni)
 - [Verifica quadri IEC 61439](Verifica-quadro)
 - [Rischio da fulmine](Rischio-da-fulmine)
 - [Relazioni tra grandezze](Relazioni-rapide)

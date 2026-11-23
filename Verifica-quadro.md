@@ -2,7 +2,7 @@
 
 Verifica della tenuta al cortocircuito di un quadro di bassa tensione, secondo **IEC EN 61439-1, §9.3**.
 
-Con **Quadro derivato da** si sceglie da dove arrivano le correnti presunte: un interruttore o un fusibile dell'[Impianto](Impianto), un punto della sequenza, oppure a mano. Con un dispositivo, I″k, ip e Ith sono quelli della sua posizione e il cut-off è il picco che lascia passare. I campi lasciati vuoti seguono la scelta; un valore scritto a mano prevale. Le tenute di targa del quadro si inseriscono sempre a mano.
+Con **Quadro derivato da** si sceglie da dove arrivano le correnti presunte: un interruttore o un fusibile dell'[Impianto](Impianto), un punto della sequenza, oppure a mano. Con un dispositivo, I″k, ip e Ith sono quelli della sua posizione e il cut-off è il picco che lascia passare. I campi lasciati vuoti seguono la scelta; un valore scritto a mano prevale. Le tenute di targa del quadro si inseriscono sempre a mano. Derivato da un **punto**, il quadro prende anche il picco condizionato dai dispositivi a monte di quel punto (vedi [Coordinamento](Coordinamento-protezioni)); con i trasformatori in parallelo basta scegliere il punto «Parallelo dei trasformatori».
 
 ## Le verifiche
 

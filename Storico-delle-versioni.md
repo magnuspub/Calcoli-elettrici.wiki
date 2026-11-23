@@ -4,18 +4,20 @@ Dalla più recente. Tra parentesi le versioni delle altre due pagine, quando cam
 
 | Versione | Che cosa cambia |
 |---|---|
-| 0.2.12 | «includi» anche sulle schede Fusibili e Interruttori del modulo Impianto; nel Coordinamento BT le levette mostrano o nascondono solo le curve |
+| 0.2.15 | Colonna Ipk e punti dei rami in parallelo anche nelle tabelle del PDF e nel foglio Excel «Punti» |
+| 0.2.14 | **Barra dei componenti** con riquadro laterale; fusibili e interruttori nello schema del PDF; **Corrente condizionata** a valle dei dispositivi limitatori; **trasformatori in parallelo** con i punti di ogni ramo e un dispositivo per punto; nomi dei punti allineati alle levette dei cavi; torna la «Sezione minima protetta»; il modulo si chiama «Coordinamento protezioni»; fusibili e interruttori prima dei motori ed esclusi all'apertura |
+| 0.2.12 | «includi» anche sulle schede Fusibili e Interruttori del modulo Impianto; nel Coordinamento protezioni le levette mostrano o nascondono solo le curve |
 | 0.2.11 | **Diagramma dell'andamento della corrente di cortocircuito**; il report del distributore si importa anche dalla scheda Sorgente: una sola importazione compila la rete e i limiti di Protezioni MT |
 | 0.2.10 | Torna l'icona semplice, linea spezzata bianca su fondo pieno |
 | 0.2.9 | **Guasto BT visto dal lato MT**: la verifica del cavo al secondario e il guasto minimo BT di Protezioni MT considerano il fase-terra (e il bifase con Yyn e Dzn) con il fattore del gruppo del trasformatore |
-| 0.2.8 | **Coordinamento protezioni BT riordinato**: tipo e regolazioni dei dispositivi scelti accanto alle curve (in Impianto restano nome e posizione); un solo gruppo di comandi per spunto, inserzione e tempo massimo; tratteggi uguali in tutti i grafici |
+| 0.2.8 | **Coordinamento protezioni riordinato**: tipo e regolazioni dei dispositivi scelti accanto alle curve (in Impianto restano nome e posizione); un solo gruppo di comandi per spunto, inserzione e tempo massimo; tratteggi uguali in tutti i grafici |
 | 0.2.7 | **Cavo al secondario del trasformatore** verificato con il dispositivo a monte (fusibile, interruttore o protezione MT) |
 | 0.2.6 | Riordino interno del codice dopo la nuova struttura; nessun cambiamento nei calcoli |
 | 0.2.5 | **Circuito di ogni dispositivo dalla sequenza**: cavo protetto, avviamento dei motori e inserzione del trasformatore verificati per ogni fusibile e interruttore |
 | 0.2.4 | **Collegamenti tra moduli**: il quadro prende i dati dal dispositivo o dal punto da cui è derivato; il guasto a terra MT dalle protezioni MT |
 | 0.2.3 | **Elenco libero** di fusibili e interruttori, ciascuno con posizione, tensione e correnti proprie |
 | 0.2.2 | La **tensione della sorgente prevale** sulla targa del primario dei trasformatori |
-| 0.2.1 | Fusibili e interruttori nel modulo Impianto; nuovo modulo **Coordinamento protezioni BT** |
+| 0.2.1 | Fusibili e interruttori nel modulo Impianto; nuovo modulo **Coordinamento protezioni** |
 | 0.2.0 | **Nuova struttura a moduli numerati**: modulo Impianto, moduli MT visibili solo con fornitura MT |
 | 0.1.34 | Protezioni MT: **tarature 67N del distributore**, importazione del report in PDF, barra delle tensioni, levette per trasformatori e dispositivi, tutte le curve alla tensione della rete MT |
 | 0.1.33 *(0.2.8 · 0.1.3)* | Nuova icona su fondo bianco per le tre pagine |

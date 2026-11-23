@@ -19,7 +19,7 @@ Riferimenti normativi principali: **IEC EN 60909-0** (correnti di cortocircuito)
 | 2 | [Calcolo corrente di cortocircuito](Cortocircuito) | Correnti di guasto trifase, bifase e fase-terra in ogni punto, massime e minime (IEC 60909) |
 | 3 | [Progettazione protezioni MT](Protezioni-MT) | Relè 50/51, 51N, 67N, selettività e tarature del distributore. Solo con fornitura MT |
 | 4 | [Verifica guasto a terra MT](Guasto-a-terra-MT) | Tensione totale di terra e sicurezza delle persone. Solo con fornitura MT |
-| 5 | [Coordinamento protezioni BT](Coordinamento-protezioni-BT) | Fusibili e interruttori dell'impianto sugli stessi grafici, con le verifiche di ogni dispositivo |
+| 5 | [Coordinamento protezioni](Coordinamento-protezioni) | Fusibili e interruttori dell'impianto sugli stessi grafici, con le verifiche di ogni dispositivo |
 | 6 | [Verifica cortocircuito quadri IEC 61439](Verifica-quadro) | Tenuta al cortocircuito del quadro, derivato da un dispositivo o da un punto dell'impianto |
 | 7 | [Verifica rischio da fulmine](Rischio-da-fulmine) | Valutazione del rischio secondo CEI EN IEC 62305-2 |
 | 8 | [Relazioni tra grandezze di corrente](Relazioni-rapide) | Conversioni tra Icc, Icw, Ipk, I²t, picco e R/X |

@@ -77,7 +77,7 @@ Il guasto fase-terra è calcolato nei punti in cui tutti i cavi fino al centro s
 - Banda di intervento tra tempo minimo e massimo, per punti, riferita in catalogo alle regolazioni massime. Parte termica riportata alla regolazione scelta: I′ = I·I_r/I_r,max. Soglia magnetica scelta con la tolleranza di catalogo.
 - Tempi per interpolazione log-log sulle due curve: il massimo vale per l'interruzione del guasto, il minimo per avviamenti e inserzioni. Potere di interruzione I_cu alla tensione di esercizio.
 - Energia passante: curva I²t di catalogo oltre la soglia magnetica massima; nella zona termica, o dove la curva manca, I²t = I²·t_max. Picco lasciato passare dalla curva di limitazione, non oltre i_p.
-- Sganciatori elettronici: bande calcolate dalle tolleranze dichiarate, diverse per Eaton LSI e ABB Ekip LSI (dettaglio in [Coordinamento protezioni BT](Coordinamento-protezioni-BT)).
+- Sganciatori elettronici: bande calcolate dalle tolleranze dichiarate, diverse per Eaton LSI e ABB Ekip LSI (dettaglio in [Coordinamento protezioni](Coordinamento-protezioni)).
 
 ## Rischio da fulmine (CEI EN IEC 62305-2)
 

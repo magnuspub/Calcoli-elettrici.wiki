@@ -61,7 +61,7 @@ Uno o più trasformatori a due avvolgimenti, combinati in parallelo. Per ciascun
 
 - Il **gruppo** (Dyn, Dd, Dzn, Yyn…) determina il comportamento nella sequenza zero, cioè il guasto fase-terra.
 - La **correzione K T** della 60909-0 si attiva con un interruttore.
-- Ogni trasformatore può avere un **cavo a monte dedicato**, collegato al primario, e un **cavo di ramo dedicato**, collegato al secondario. Con i cavi di ramo ogni ramo è «cavo a monte + trasformatore + cavo di ramo» e i rami convergono al punto di guasto: è la topologia a maglia dell'esempio F1 di IEC TR 60909-4.
+- Ogni trasformatore può avere un **cavo del primario**, a monte, e un **cavo al secondario**, a valle. Con i cavi di ramo ogni ramo è «cavo a monte + trasformatore + cavo di ramo» e i rami convergono al punto di guasto: è la topologia a maglia dell'esempio F1 di IEC TR 60909-4.
 
 ## Cavi / linee
 
@@ -96,7 +96,7 @@ Riquadri delle correnti nel punto di guasto:
 
 ### Punti della catena
 
-Una tabella riporta le correnti in **ogni punto** dello schema, non solo alla fine: punto di consegna, fine del cavo dalla sorgente, primario e secondario di ogni trasformatore, sbarre BT e fine di ogni tratto di cavo. Per ogni punto: massime (I″k, i p, I th) e minime (I″k, I″k2, I″k1). È da qui che si prendono i valori per dimensionare un quadro di piano o una partenza.
+Una tabella riporta le correnti in **ogni punto** dello schema, non solo alla fine: punto di consegna, fine cavo dalla sorgente, fine cavo del primario e secondario del trasformatore, fine cavo al secondario BT e fine di ogni tratto di cavo. Per ogni punto: massime (I″k, i p, I th) e minime (I″k, I″k2, I″k1). È da qui che si prendono i valori per dimensionare un quadro di piano o una partenza.
 
 ### Guasto fase-terra
 
@@ -109,6 +109,16 @@ Con i motori inclusi, nella corrente massima Z̄1 = Z̄2 = rete ∥ motori (IEC 
 ### Fornitura monofase
 
 Con la connessione CEI 0-21 monofase il calcolo passa al guasto fase-neutro: I″k = c·U/Z̄ anello, con l'anello che comprende fase e neutro di pari sezione, senza √3. I risultati trifase sono sostituiti da quelli monofase.
+
+### Corrente condizionata
+
+La colonna **Ipk** è la corrente di picco condizionata (o limitata): il picco lasciato passare dai fusibili e dagli interruttori limitatori a monte del punto, scelti nel [Coordinamento](Coordinamento-protezioni). «—» se a monte non c'è un dispositivo, «non limitata» se c'è ma a quella corrente non limita. La I″k resta quella presunta. La colonna è anche nella tabella dei punti del PDF, con l'elenco dei dispositivi che limitano, e nel foglio Excel «Punti», dove è un valore calcolato dal programma e non una formula.
+
+Nello **schema unifilare del PDF** fusibili e interruttori sono disegnati con il simbolo IEC nel tratto che parte dal loro punto, a distanze uguali dal nodo e dal simbolo del cavo: sopra la sigla (F o Q seguita dalla lettera), sotto il picco che lasciano passare.
+
+### Rami in parallelo
+
+Con più trasformatori in parallelo, in fondo alla tabella ci sono i punti di ogni ramo: **Fine cavo del primario Trasf.N**, **Secondario Trasf.N**, **Fine cavo al secondario Trasf.N**. Per ognuno la corrente nel punto di guasto e, sotto il nome, le due parti che la compongono: dal proprio trasformatore e dal parallelo (altri rami e motori). Il punto comune si chiama **Parallelo dei trasformatori**.
 
 ## Collegamento con gli altri moduli
 
