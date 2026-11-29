@@ -1,14 +1,14 @@
 # Formule e norme
 
-Tutte le formule usate dal programma, con il riferimento di norma. Sono le stesse riportate nella sezione «Norme di riferimento e formule utilizzate» in fondo alla pagina.
+Tutte le formule usate dal programma, con il riferimento di norma. Sono le stesse riportate nella pagina **Norme e formule** del programma, tra le schede in alto.
 
 ## Impedenze (riferite al punto di guasto)
 
-**Rete.** Z_N = c_Q·U_nQ²/S″kQ, con S″kQ = √3·U_nQ·I″kQ, riportata al guasto con Z_Nt = Z_N/t_r² e t_r = U_prim/U_second (Formula 25). X_Q = Z_Q/√(1+(R/X)²), R_Q = (R/X)·X_Q. Il fattore c_Q vale 1,10 a monte del trasformatore. Senza trasformatore (fornitura diretta): Z_N = c·U_n²/S″kQ.
+**Rete.** Z_N = c_Q·U_nQ²/S″kQ, con S″kQ = √3·U_nQ·I″kQ, riportata al guasto con Z_Nt = Z_N/t_r² e t_r = U_prim/U_second (Formula 25). X_Q = Z_Q/√(1+(R/X)²), R_Q = (R/X)·X_Q. Il fattore c_Q è quello del livello di tensione della rete (IEC 60909-0, 6.7): c max per le massime e c min per le minime, coerente con la I″kQ minima del distributore; di tabella 1,10 e 1,00 oltre 1 kV, 1,05 e 0,95 fino a 1000 V, e si può cambiare nel modulo Cortocircuito. Senza trasformatore (fornitura diretta): Z_N = c·U_n²/S″kQ.
 
-**Trasformatore.** Z_T = (u_kr/100)·U²_rTLV/S_rT · R_T = P_cu·U²_rTLV/S²_rT · X_T = √(Z_T² − R_T²). Correzione K_T = 0,95·c_max/(1 + 0,6·x_T), con x_T = X_T·S_rT/U²_rTLV.
+**Trasformatore.** Z_T = (u_kr/100)·U²_rTLV/S_rT · R_T = P_cu·U²_rTLV/S²_rT · X_T = √(Z_T² − R_T²). Correzione K_T = 0,95·c_max/(1 + 0,6·x_T), con x_T = X_T·S_rT/U²_rTLV e c_max del livello collegato al lato bassa tensione del trasformatore (quello scelto per quel livello): attiva per le massime, K_T = 1 per le minime (IEC 60909-0, 6.3.3, 7.1.2 e 7.1.3). **Trasformatori in serie:** ogni trasformatore è calcolato al suo secondario, con il c max del livello che alimenta; un'impedenza che sta a monte di più trasformatori in serie è riportata al punto di guasto dividendola per il prodotto dei (rapporti di targa)² dei trasformatori interposti, Z′ = Z/(t_r1²·t_r2²·…); nel punto la sorgente equivalente è c·U_n/√3 con la tensione nominale del suo livello.
 
-**Cavi.** R = ρ(θ)·L/(n·S) e X = x·L/n, con ρ(θ) = ρ₂₀·[1 + α(θ − 20)]. Resistività a 20 °C: rame 1/54, alluminio 1/34 Ω·mm²/m (IEC TR 60909-2); coefficiente di temperatura 0,004/K (IEC 60909-0). Il cavo lato rete e il cavo a monte dedicato di ogni trasformatore sono riportati al lato BT con 1/t_r², usando il rapporto reale di targa.
+**Cavi.** R = ρ(θ)·L/(n·S) e X = x·L/n, con ρ(θ) = ρ₂₀·[1 + α(θ − 20)]. Resistività a 20 °C: rame 1/54, alluminio 1/34 Ω·mm²/m (IEC TR 60909-2); coefficiente di temperatura 0,004/K (IEC 60909-0). Il cavo lato rete, le linee a monte dei trasformatori e il cavo a monte dedicato di ogni trasformatore sono riportati al lato BT con 1/t_r², usando il rapporto reale di targa.
 
 **Parallelo.** Z̄_eq = (Σ 1/Z̄_i)⁻¹, somma complessa delle ammettenze. Con trasformatori in parallelo ogni ramo è «cavo a monte + trasformatore + cavo di ramo», poi i rami si combinano.
 
@@ -31,15 +31,22 @@ Tutte le formule usate dal programma, con il riferimento di norma. Sono le stess
 
 **Fase-terra BT.** I″k1 = √3·c·U_n/|2·Z̄₁ + Z̄₀|
 
-Z̄₀ = Z̄_0T + Σ_tratti (Z̄₁ + 3·Z̄_N), dove per ogni cavo R₀ = R + 3·R_N, con R_N dalla sezione del conduttore N/PE, e X₀ = (X₀/X)·X. Con il ritorno a piena sezione e X₀/X = 4 si ha Z̄₀ = 4·Z̄₁ (IEC TR 60909-2, Formula 19).
+Z̄₀ = Z̄_0T + Σ_tratti (Z̄₁ + 3·Z̄_N), dove per ogni cavo R₀ = R + 3·R_N, con R_N dalla sezione del conduttore di ritorno (il neutro per il guasto fase-neutro, il PE per il guasto fase-PE), e X₀ = (X₀/X)·X. Con il ritorno a piena sezione e X₀/X = 4 si ha Z̄₀ = 4·Z̄₁ (IEC TR 60909-2, Formula 19).
 
 Z̄_0T sono i rami dei trasformatori in parallelo, ciascuno con il suo cavo di ramo. Per il trasformatore: **Dyn** R₀ = R_T e X₀ ≈ 0,95·X_T · **Dzn** Z̄₀ ≈ 0,10·Z̄_T · **Yyn** ≈ 7·Z̄_T.
 
-Il guasto fase-terra è calcolato nei punti in cui tutti i cavi fino al centro stella hanno la sezione N/PE (ritorno nel conduttore, sistema TN); un ramo con il cavo senza N/PE non entra nella sequenza zero. Con i motori Z̄₁ = Z̄₂ = rete ∥ motori nella corrente massima. Picco: i_p1 = κ·√2·I″k1, con lo stesso κ del guasto trifase nel punto.
+I guasti fase-neutro e fase-PE sono calcolati, ognuno con il suo conduttore, nei punti in cui tutti i cavi fino al centro stella ne hanno la sezione (ritorno nel conduttore, sistema TN); un ramo con il cavo senza quel conduttore non entra nella sequenza zero. Campo vuoto: sezione della CEI 64-8 (neutro: 524.2 e 524.3; PE: Tabella 54F di 543.1.2). **Fornitura trifase in bassa tensione:** I″k1 fase-neutro = c·U n/(√3·|Z̄_anello|), con Z̄_anello = anello della rete, c·U n/(√3·I″k1Q) con il suo R/X (CEI 0-21, 5.1.3: 6 kA, cos φ 0,7), più per ogni cavo (2·Z̄₁ + Z̄₀)/3, cioè fase e neutro; il fase-PE non si calcola (sistema TT). Con i motori Z̄₁ = Z̄₂ = rete ∥ motori nella corrente massima. Picco: i_p1 = κ·√2·I″k1, con lo stesso κ del guasto trifase nel punto.
 
 **Monofase (fase-neutro, fornitura BT monofase).** I″k = c·U/Z̄_anello, con Z̄_anello = Z̄_sorgente + 2·Z̄_conduttore (fase e neutro di pari sezione), senza √3; Z_sorgente = c·U_nQ/I″kQ. i_p e I_th dalle stesse formule del trifase.
 
 ## Verifica quadro (IEC 61439-1, §9.3)
+
+Caratteristiche minime dei quadri dello schema (5.3.4-5.3.6, 8.5.3, 8.6.1, 8.6.4, 9.3.2):
+
+- sbarre: I_pk ≥ picco lasciato passare dai dispositivi che le proteggono, in serie il più basso; quello presunto se nessuno limita;
+- sbarre: I_cw·√t_cw ≥ √(I²t) lasciata passare; senza protezione nota I_th·√T_k, con I_th = I″_k·√(m+1) e T_k fino a 3 s;
+- generale: potere di interruzione ≥ I″_k; sezionatore: I_cw e I_cm sulle sollecitazioni da monte;
+- taglia proposta: la più piccola I_cw normalizzata con I_cw ≥ minimo e n·I_cw ≥ picco minimo (n dalla tabella 7).
 
 - Picco: i_p ≤ I_pk · Termica: I_th ≤ I_cw·√(t_cw/T_k)
 - Scalatura della tenuta: I = I_cw·√(1/t), con I_cw riferita a 1 s e I²t costante
@@ -71,6 +78,18 @@ Il guasto fase-terra è calcolato nei punti in cui tutti i cavi fino al centro s
 - Energia passante: I²t = I²·t dalla curva tempo-corrente, curva I²t di catalogo nella zona di limitazione; si assume il valore maggiore.
 - Cavo protetto: K²S² ≥ I²t, con K = 115 (Cu/PVC), 143 (Cu/EPR-XLPE), 76 (Al/PVC), 94 (Al/EPR-XLPE), da verificare alla corrente massima e alla minima.
 - Inserzione del trasformatore: inviluppo efficace indicativo I(t) = k·I_n/√2·e^(−t/τ).
+
+## Linee: portata, sovraccarico e caduta di tensione
+
+- Portata in aria (CEI-UNEL 35024/1): I_z = n·I_0·k_1·k_2, con I_0 dalle tabelle 1 e 2 a 30 °C, k_1 per la temperatura ambiente, k_2 per i circuiti raggruppati, n cavi in parallelo; alluminio × 0,78.
+- Posa interrata (CEI-UNEL 35026): I_0 a 20 °C, 0,8 m e 1,5 K·m/W, con i fattori per temperatura del terreno, circuiti affiancati, profondità e resistività termica.
+- Cavi di media tensione in gomma G7 (CEI-UNEL 35027): I_0 secondo posa, sezione e tensione di isolamento (da 3,6/6 a 18/30 kV), a 30 °C in aria e a 20 °C, 0,8 m e 1,5 K·m/W nel terreno, con i fattori per temperatura, profondità e resistività; i circuiti vicini sono compresi nella posa; alluminio × 0,78.
+- Sovraccarico (CEI 64-8, 433.2): I_b ≤ I_n ≤ I_z e I_2 ≤ 1,45·I_z, con I_2 = 1,3·I_r per gli interruttori CEI EN 60947-2, 1,45·I_n per i modulari CEI EN 60898, 1,6·I_n per i fusibili gG da 16 A (1,9 sotto 16 A, 2,1 fino a 4 A).
+- Caduta di tensione (CEI-UNEL 35023): ΔU = k·I_b·L·(R·cos φ + X·sen φ), k = 2 monofase e 1,73 trifase, R e X di tabella alla temperatura massima dell'isolante.
+- Temperatura di lavoro stimata: θ ≈ θ_a + (θ_max − θ_a)·(I_b/I_z)². Con una θ massima di lavoro impostata la portata si riduce di √((θ − θ_a)/(θ_max − θ_a)) e R(θ) = R·(1 + α(θ − 20))/(1 + α(θ_max − 20)), α = 0,00393 rame e 0,00403 alluminio.
+- Guasto minimo a fondo linea: intervento entro il tempo della tabella 41.1 della CEI 64-8 (0,4 s a 230 V verso terra) per i dispositivi fino a 63 A, entro 5 s oltre.
+
+Il dettaglio è nella pagina [Coordinamento protezioni](Coordinamento-protezioni).
 
 ## Curve degli interruttori (dati di catalogo)
 

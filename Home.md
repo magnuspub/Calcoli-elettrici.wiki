@@ -9,20 +9,20 @@ Riferimenti normativi principali: **IEC EN 60909-0** (correnti di cortocircuito)
 ## Per cominciare
 
 - [Installazione e uso](Installazione-e-uso) — scaricare, aprire, salvare, stampare, aggiornare
-- [File e formati](File-e-formati) — «Salva tutto», esportazioni PDF ed Excel, `versione.json`
+- [File e formati](File-e-formati) — «Salva» e «Apri», esportazioni PDF ed Excel, `versione.json`
 
 ## I moduli
 
-| N. | Modulo | A che cosa serve |
+| Scheda | Pagina | A che cosa serve |
 |---|---|---|
-| 1 | [Impianto](Impianto) | I componenti dell'impianto in sequenza: sorgente, trasformatori, linee, motori, fusibili, interruttori |
-| 2 | [Calcolo corrente di cortocircuito](Cortocircuito) | Correnti di guasto trifase, bifase e fase-terra in ogni punto, massime e minime (IEC 60909) |
-| 3 | [Progettazione protezioni MT](Protezioni-MT) | Relè 50/51, 51N, 67N, selettività e tarature del distributore. Solo con fornitura MT |
-| 4 | [Verifica guasto a terra MT](Guasto-a-terra-MT) | Tensione totale di terra e sicurezza delle persone. Solo con fornitura MT |
-| 5 | [Coordinamento protezioni](Coordinamento-protezioni) | Fusibili e interruttori dell'impianto sugli stessi grafici, con le verifiche di ogni dispositivo |
-| 6 | [Verifica cortocircuito quadri IEC 61439](Verifica-quadro) | Tenuta al cortocircuito del quadro, derivato da un dispositivo o da un punto dell'impianto |
-| 7 | [Verifica rischio da fulmine](Rischio-da-fulmine) | Valutazione del rischio secondo CEI EN IEC 62305-2 |
-| 8 | [Relazioni tra grandezze di corrente](Relazioni-rapide) | Conversioni tra Icc, Icw, Ipk, I²t, picco e R/X |
+| Schema impianto | [Impianto: lo schema e le finestre](Impianto) | I componenti dell'impianto in sequenza, nella barra a sinistra: sorgente, trasformatori, linee, interruttori, fusibili, motori |
+| Cortocircuito | [Calcolo corrente di cortocircuito](Cortocircuito) | Correnti di guasto trifase, bifase e fase-terra in ogni punto, massime e minime (IEC 60909) |
+| Protezioni MT | [Progettazione protezioni MT](Protezioni-MT) | Relè 50/51, 51N, 67N, selettività e tarature del distributore. Solo con fornitura MT |
+| Guasto a terra MT | [Verifica guasto a terra MT](Guasto-a-terra-MT) | Tensione totale di terra e sicurezza delle persone. Solo con fornitura MT |
+| Coordinamento | [Coordinamento protezioni](Coordinamento-protezioni) | Fusibili e interruttori dell'impianto sugli stessi grafici, con le verifiche di ogni dispositivo |
+| Verifica quadro | [Verifica cortocircuito quadri IEC 61439](Verifica-quadro) | Caratteristiche minime di cortocircuito dei quadri messi nello schema; tenuta del quadro con i dati di targa |
+| Rischio da fulmine | [Verifica rischio da fulmine](Rischio-da-fulmine) | Valutazione del rischio secondo CEI EN IEC 62305-2 |
+| Relazioni | [Relazioni tra grandezze di corrente](Relazioni-rapide) | Conversioni tra Icc, Icw, Ipk, I²t, picco e R/X |
 
 I numeri sono quelli che si vedono nella pagina con fornitura in media tensione; con fornitura BT i moduli 3 e 4 sono nascosti e gli altri scalano.
 

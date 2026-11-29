@@ -8,6 +8,7 @@ I dati di catalogo di fusibili e interruttori sono dentro `Calcoli_elettrici.htm
 |---|---|
 | Fusibili | 5 gruppi, una quarantina di famiglie, oltre 400 taglie: cilindrici C, D, D0 e a coltello NH (gG, aM, gTr, aR, gR), più i fusibili MT Italweber FMT |
 | Interruttori | una sessantina di serie, oltre mille famiglie e alcune migliaia di taglie e regolazioni: Eaton (modulari, salvamotori, scatolati, aperti) e ABB SACE Tmax XT |
+| Sezionatori | 85 tipi ABB, serie OT (manuali) e OTM (motorizzati) da 16 a 4000 A, a 3 e a 4 poli, con la stessa codifica degli interruttori (serie, esecuzione, tipo): tensione, corrente nominale, I<sub>cw</sub> per 1 s e al tempo breve, I<sub>cm</sub>. Solo dati di targa, senza curve: si scelgono nella finestra del quadro |
 | Tabelle | curve dei relè MT, fattore n della 61439, coefficienti K dei cavi, resistività e reattanze tipiche, valori della 62305-2 |
 
 Per ogni dispositivo si conservano la curva tempo-corrente per punti (tempo minimo e massimo dove previsto), la curva di limitazione del picco, la curva I²t, le tolleranze degli sganciatori elettronici e i dati di targa (I n, I cu, tensioni).

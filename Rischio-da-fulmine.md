@@ -16,7 +16,7 @@ Valutazione del rischio dovuto al fulmine secondo **CEI EN IEC 62305-2**, con il
 
 ## Salvataggio
 
-Il modulo ha **Salva** e **Apri…** propri, oltre al «Salva tutto» della pagina: una valutazione si può quindi scambiare da sola. Un file del solo rischio da fulmine aperto con «Apri tutto» viene caricato in questo modulo senza toccare gli altri.
+Il modulo ha **Salva** e **Apri…** propri, oltre al «Salva» della barra degli strumenti: una valutazione si può quindi scambiare da sola. Un file del solo rischio da fulmine aperto con «Apri» viene caricato in questo modulo senza toccare gli altri.
 
 Sono compresi alcuni esempi già compilati, tra cui quello dell'Allegato F della norma.
 

@@ -18,29 +18,31 @@ Dove tenerlo: in una cartella di progetto, su una chiavetta, in una cartella sin
 
 ## Usare la pagina
 
-- I moduli sono a scomparsa: il titolo apre e chiude il modulo. **Espandi tutti i moduli** in alto apre tutto.
-- Ogni interruttore «includi» accende o spegne una parte del calcolo (la rete a monte, i trasformatori, i cavi, i motori).
-- Accanto a molti campi c'è una **i**: passandoci sopra appare la spiegazione del dato, con il riferimento di norma.
+- **In alto** c'è la barra degli strumenti: Apri, Salva, PDF, Excel, Descrizioni, Aggiornamenti. Sotto, le **schede dei moduli**: se ne vede uno alla volta. A destra, **Norme e formule** apre la pagina con le norme di riferimento e le formule usate dal programma, e **Tutti i moduli** mostra i moduli in fila in una pagina sola, con norme e formule in fondo.
+- **A sinistra** c'è lo [schema dell'impianto](Impianto): con **+ Aggiungi** si inseriscono gli oggetti, un clic su un oggetto apre la sua finestra a destra.
+- **Passando con il mouse su un nome** (un campo, un titolo, un pulsante, una scheda, una voce di menù) compare la sua descrizione, con il riferimento di norma quando serve. **Descrizioni** mostra o nasconde le spiegazioni estese dei moduli e delle schede. Su telefono e tablet la descrizione compare toccando il nome.
 - I risultati si aggiornano a ogni modifica: non c'è un pulsante «calcola».
-- I grafici occupano la larghezza della pagina. Un **doppio clic** su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica: si può tenere su un secondo schermo. La finestra si chiude insieme alla pagina.
-- La pagina si adatta allo schermo del telefono e del tablet.
+- I grafici occupano la larghezza disponibile. Un **doppio clic** su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica: si può tenere su un secondo schermo. La finestra si chiude insieme alla pagina.
+- La pagina si adatta allo schermo del telefono e del tablet: lo schema diventa una striscia in basso, con la tensione e i punti di guasto scritti in verticale per far posto agli oggetti; la finestra di un oggetto sale dal basso.
 - Il tema chiaro o scuro segue l'impostazione del sistema operativo.
 
 ## Salvare il lavoro
 
-In alto:
+Nella barra degli strumenti:
 
-- **Salva tutto** scrive un file `.json` con i dati di tutti i moduli;
-- **Apri tutto…** li rilegge.
+- **Salva** scrive un file `.json` con i dati di tutti i moduli;
+- **Apri** li rilegge.
 
 Il file è di testo, leggibile, e si può tenere insieme ai documenti del progetto. I file salvati con le versioni precedenti si riaprono con le versioni nuove; quando una versione cambia il modo di inserire un dato, all'apertura compare un avviso che dice che cosa è cambiato. Vedi [File e formati](File-e-formati).
 
 ## Stampare ed esportare
 
-Ogni modulo ha due pulsanti:
+I pulsanti **PDF** ed **Excel** della barra degli strumenti esportano il modulo aperto:
 
-- **↧ PDF** apre una finestra di stampa con la relazione del modulo: dati, risultati, grafici e formule. Si stampa su carta o si salva come PDF dal browser.
-- **↧ Excel** scarica un foglio di calcolo con i dati, i passaggi e i **risultati come formule**: aprendolo in Excel o LibreOffice si vede ogni passaggio e si possono cambiare i dati di partenza ricalcolando tutto.
+- **PDF** apre una finestra di stampa con la relazione del modulo: dati, risultati, grafici e formule. Si stampa su carta o si salva come PDF dal browser.
+- **Excel** scarica un foglio di calcolo con i dati, i passaggi e i **risultati come formule**: aprendolo in Excel o LibreOffice si vede ogni passaggio e si possono cambiare i dati di partenza ricalcolando tutto.
+
+Con «Tutti i moduli» ogni modulo ha i suoi due pulsanti accanto al titolo.
 
 ## Installare come app
 
@@ -50,7 +52,7 @@ Questo funziona quando la pagina è aperta **da un indirizzo web**: aggiungere a
 
 ## Aggiornamenti
 
-In fondo alla pagina:
+Il pulsante **Aggiornamenti** della barra degli strumenti porta al riquadro in fondo alla pagina:
 
 - **cerca aggiornamenti** confronta la versione in uso con `versione.json` del repository e dice se ce n'è una più recente, con le novità;
 - **scarica Gestione curve** scarica l'editor dei dati di catalogo.

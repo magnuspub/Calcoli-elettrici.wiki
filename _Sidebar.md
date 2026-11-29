@@ -5,7 +5,7 @@
 
 **Moduli**
 
-- [Impianto](Impianto)
+- [Impianto: schema e finestre](Impianto)
 - [Cortocircuito](Cortocircuito)
 - [Protezioni MT](Protezioni-MT)
 - [Guasto a terra MT](Guasto-a-terra-MT)

@@ -9,7 +9,7 @@ Calcola le correnti di guasto secondo **IEC EN 60909-0** in ogni punto della cat
 Il modulo costruisce la rete come una catena:
 
 ```
-rete a monte → [cavo dalla sorgente] → trasformatore/i → [cavi di ramo] → cavi/linee → punto di guasto
+rete a monte → [cavo dalla sorgente] → [linee a monte] → trasformatore/i → [cavi di ramo] → cavi/linee → [altri trasformatori in serie, ognuno con le sue linee] → punto di guasto
                                                                               ↑
                                                                    motori asincroni
 ```
@@ -20,13 +20,15 @@ Ogni parte si può escludere con l'interruttore «includi»: si calcola così an
 
 | Campo | Che cos'è |
 |---|---|
-| c max, c min | Fattore di tensione della Tabella 1: BT 1,05 / 0,95 · MT 1,10 / 1,00 |
+| Fattori di tensione c per livello | Tabellina con una riga per livello di tensione, dalla rete in giù: livello, U n, c max, c min. Valori della Tabella 1: fino a 1000 V 1,05 / 0,95 (tolleranza ±6 %) oppure 1,10 / 0,90 (±10 %) · oltre 1 kV 1,10 / 1,00. L'ultima riga è il livello a valle dell'ultimo trasformatore; nelle righe a monte un campo vuoto prende il valore di tabella, scritto in grigio |
 | T k | Durata del guasto, usata per I th e per le verifiche termiche |
 | Frequenza | 50 o 60 Hz |
 | Picco in rete magliata | Metodo B o C per κ quando ci sono rami in parallelo |
 | U n nel punto di guasto | Campo di forzatura; vuoto = automatica |
 
 **Tensione nominale della rete.** Il calcolo usa la tensione nominale del sistema, non la tensione di targa del secondario (che serve per le impedenze). Con il trasformatore incluso il programma sceglie la tensione più usata vicina al secondario — 230, 400, 3000, 6000, 15 000 o 20 000 V — quando lo scostamento non supera il 6 %: una targa 20 000/410 V dà una rete a 400 V. Fuori da quella tolleranza, o con tensioni particolari (690 V), la tensione si impone nel campo apposito.
+
+**Fattori di tensione per livello** (dalla 0.2.39). Nella IEC 60909-0 il fattore c appartiene alla tensione nominale del punto in cui si applica, e il programma lo usa in tre posti: nel punto di guasto, con il c del suo livello (sorgente equivalente c·U n/√3, art. 5.2.2); nell'impedenza della rete, con il c del livello della sorgente (art. 6.7); nella correzione K T, con il c max del livello collegato al lato bassa tensione di quel trasformatore (art. 6.3.3). I valori vengono dalla Tabella 1 e si possono cambiare livello per livello. La nota della tabella dice che c max·U n non dovrebbe superare la tensione massima U m delle apparecchiature: il programma non cambia i valori da solo (l'esempio della IEC TR 60909-4 usa 1,10 a 33 kV, dove si supera U m = 36 kV di poco), ma lo segnala sotto i campi con il valore che la rispetta, per esempio 1,098 a 132 kV. Oltre U m = 420 kV la norma non definisce i fattori.
 
 **Picco in rete magliata.** Con più rami in parallelo:
 
@@ -53,30 +55,30 @@ Si inserisce la potenza **S″kQ** o la corrente **I″kQ** di cortocircuito al 
 
 Per le forniture BT ci sono i valori convenzionali della **CEI 0-21**, selezionabili dall'elenco: monofase 6 kA (cos φ 0,7), trifase fino a 33 kW 10 kA (0,5), trifase oltre 33 kW 15 kA (0,3). Scegliendo la connessione monofase il calcolo passa al guasto fase-neutro.
 
-Un **cavo dalla sorgente** facoltativo rappresenta la linea tra il punto di consegna e l'impianto.
+Un **cavo dalla sorgente** facoltativo rappresenta la linea tra il punto di consegna e l'impianto. Tra la sorgente e i trasformatori si possono mettere altre **linee a monte**, quante se ne vuole (dorsali di media tensione, tratti in entra-esci, linee aeree): ognuna ha il suo punto di guasto alla fine ed è riportata al punto di guasto come il cavo dalla sorgente.
 
 ## Trasformatore/i MT/BT
 
-Uno o più trasformatori a due avvolgimenti, combinati in parallelo. Per ciascuno: potenza S rT, u kr, P cu, tensioni di targa, gruppo di collegamento, tipo (olio o secco), corrente a vuoto, fattore e costante di tempo dell'inserzione.
+Uno o più trasformatori a due avvolgimenti, in parallelo tra loro e, dalla 0.2.38, **in serie uno dopo l'altro** (alta/media/bassa tensione, media/media, BT/BT): vedi [Impianto](Impianto#trasformatori-in-serie). Con i trasformatori in serie ogni punto è calcolato alla tensione nominale del suo livello: la rete e tutto ciò che sta a monte sono riportati al punto con i rapporti di targa dei trasformatori interposti; la correzione K_T di ogni trasformatore usa il c max del livello a valle; i fattori di tensione sono quelli del livello di ogni punto (vedi sotto). I motori contribuiscono da qualunque livello, attraverso gli elementi che li separano dal punto. Per ciascuno: potenza S rT, u kr, P cu, tensioni di targa, gruppo di collegamento, tipo (olio o secco), corrente a vuoto, fattore e costante di tempo dell'inserzione.
 
 - Il **gruppo** (Dyn, Dd, Dzn, Yyn…) determina il comportamento nella sequenza zero, cioè il guasto fase-terra.
-- La **correzione K T** della 60909-0 si attiva con un interruttore.
+- La **correzione K T** della 60909-0 è attiva all'apertura, come la norma prescrive per le correnti massime; si può spegnere con il suo interruttore. Sulle minime non si applica.
 - Ogni trasformatore può avere un **cavo del primario**, a monte, e un **cavo al secondario**, a valle. Con i cavi di ramo ogni ramo è «cavo a monte + trasformatore + cavo di ramo» e i rami convergono al punto di guasto: è la topologia a maglia dell'esempio F1 di IEC TR 60909-4.
 
 ## Cavi / linee
 
-Uno o più tratti in serie dalla sorgente al punto di guasto. Per ogni tratto: descrizione, tipo (multipolare BT, unipolare BT, unipolare MT, linea aerea, personalizzato), materiale, sezione, lunghezza, numero di conduttori in parallelo, reattanza per metro, temperatura a fine guasto, sezione N/PE e rapporto X0/X.
+Uno o più tratti in serie dalla sorgente al punto di guasto. Per ogni tratto: nome, posizione, tipo di cavo (multipolare BT, unipolare BT, unipolare MT, linea aerea, personalizzato), materiale, sezione, lunghezza, numero di conduttori in parallelo, reattanza per metro, temperatura a fine guasto, sezione N/PE e rapporto X0/X.
 
 - Il **tipo** precompila la reattanza tipica, modificabile: multipolare BT 0,08 · unipolare BT 0,10 · unipolare MT 0,12 · linea aerea 0,30 mΩ/m.
 - Le correnti **massime** usano la resistenza a 20 °C, come prescrive la norma; le **minime** la resistenza alla temperatura a fine guasto θ e di ogni tratto (250 °C per EPR e XLPE, 160 °C per il PVC).
-- **N/PE** è la sezione del conduttore di ritorno del tratto: serve al solo guasto fase-terra.
-- **X0/X** è il rapporto tra reattanza omopolare e diretta: 4 per i cavi con ritorno nel conduttore N/PE, da cambiare per le linee aeree o quando si conosce la Z0 del costruttore.
+- **Neutro** e **PE** sono le sezioni dei due conduttori del tratto: il neutro serve al guasto fase-neutro, il PE al guasto fase-PE (a terra). Lasciati vuoti valgono le sezioni della CEI 64-8, scritte in grigio nel campo: **neutro** uguale alla fase fino a 16 mm² in rame e 25 mm² in alluminio, oltre la metà ma non meno di 16 o 25 mm² (524.2 e 524.3); **PE** dalla Tabella 54F (543.1.2): uguale alla fase fino a 16 mm², 16 mm² fino a 35, la metà oltre. La metà è portata alla sezione unificata più vicina. Scrivendo **0** il conduttore non c'è: neutro non distribuito, oppure PE non noto, e da quel tratto in giù il guasto corrispondente non è calcolato.
+- **X0/X** è il rapporto tra reattanza omopolare e diretta: 4 per i cavi con il ritorno nel neutro o nel PE, da cambiare per le linee aeree o quando si conosce la Z0 del costruttore.
 
 ## Motori asincroni
 
 Uno o più motori o gruppi di motori che alimentano il guasto: potenza, tensione, cos φ·η, rapporto di spunto I avv/I r, R/X, coppie polari e tempo minimo di apertura.
 
-Incidono soprattutto su **I″k** e **i p**; il contributo decade su **I b** (fattori μ e q) ed è nullo su **I k** a regime. I motori si considerano collegati alla fine dell'ultima linea: nei punti più a monte il loro contributo arriva attraverso i cavi interposti.
+Incidono soprattutto su **I″k** e **i p**; il contributo decade su **I b** (fattori μ e q) ed è nullo su **I k** a regime. Ogni motore ha la sua **Posizione**: il punto dell'impianto a cui è collegato (se non si sceglie, la fine dell'ultima linea). Negli altri punti il suo contributo arriva attraverso gli elementi che lo separano dal punto. Nello schema del PDF ogni motore è disegnato nel suo punto; nel foglio Excel, quando i motori non sono tutti alla fine dell'ultima linea, i loro contributi sono valori calcolati dal programma e non formule.
 
 ## I risultati
 
@@ -91,18 +93,27 @@ Riquadri delle correnti nel punto di guasto:
 | R/X e κ | Rapporto nel punto e fattore del picco |
 | I th | Corrente termica equivalente per la durata T k |
 | I″k2, i p2 | Guasto bifase |
-| I″k1, i p1 | Guasto fase-terra |
+| I″k1, i p1 | Guasti monofase: fase-neutro e fase-PE (a terra), ognuno con il suo valore |
 | I″k min, I″k2 min, I″k1 min | Correnti minime, con c min e cavi a fine guasto |
 
 ### Punti della catena
 
-Una tabella riporta le correnti in **ogni punto** dello schema, non solo alla fine: punto di consegna, fine cavo dalla sorgente, fine cavo del primario e secondario del trasformatore, fine cavo al secondario BT e fine di ogni tratto di cavo. Per ogni punto: massime (I″k, i p, I th) e minime (I″k, I″k2, I″k1). È da qui che si prendono i valori per dimensionare un quadro di piano o una partenza.
+Una tabella riporta le correnti in **ogni punto** dello schema, non solo alla fine: punto di consegna, fine cavo dalla sorgente, fine di ogni linea a monte, fine cavo del primario e secondario del trasformatore, fine cavo al secondario BT e fine di ogni tratto di cavo. Per ogni punto: massime (I″k, i p, I th) e minime (I″k, I″k2, I″k1). È da qui che si prendono i valori per dimensionare un quadro di piano o una partenza.
 
-### Guasto fase-terra
+### Guasti monofase: fase-neutro e fase-PE
 
-I″k1 = √3·c·U n/|2·Z̄1 + Z̄0|, calcolata nei punti in cui **tutti i cavi fino al centro stella hanno la sezione N/PE** (ritorno nel conduttore, sistema TN). Dove manca, il programma dice quale tratto la manca invece di dare un numero non attendibile. Ai morsetti del trasformatore e sulle sbarre senza cavo di ramo è sempre calcolata.
+Dalla 0.2.43 i guasti monofase sono due, ognuno con il suo conduttore di ritorno:
 
-Un ramo il cui cavo non ha la sezione N/PE non entra nella sequenza zero; se nessun ramo ce l'ha, a valle il guasto fase-terra non è calcolato.
+- **fase-neutro**, con il ritorno nel neutro: è la corrente di cortocircuito minima delle linee con il neutro (CEI 64-8, 533.3);
+- **fase-PE** (a terra, sistemi TN), con il ritorno nel conduttore di protezione: serve per l'interruzione automatica dell'alimentazione e per la tenuta del PE.
+
+Per tutti e due I″k1 = √3·c·U n/|2·Z̄1 + Z̄0|, calcolata nei punti in cui **tutti i cavi fino al centro stella hanno quel conduttore** (sezione scritta, oppure quella della norma con il campo vuoto). Dove un tratto ha la sezione 0 il programma dice quale tratto è, invece di dare un numero non attendibile. Ai morsetti del trasformatore e sulle sbarre senza cavo di ramo sono sempre calcolati. Nella tabella dei punti la colonna I″k1 min mostra un valore solo quando i due coincidono, altrimenti tutti e due (N e PE); nelle verifiche vale il più basso.
+
+Un ramo il cui cavo non ha quel conduttore non entra nella sequenza zero; se nessun ramo ce l'ha, a valle quel guasto non è calcolato.
+
+**Fornitura trifase in bassa tensione** (senza trasformatore): nella scheda Sorgente compare la **corrente fase-neutro della rete** nel punto di consegna, con il suo R/X. La CEI 0-21 (5.1.3 e Tabella 4) indica per convenzione 6 kA con cos φ 0,7; scegliendo una connessione CEI 0-21 trifase i due campi si compilano da soli. Il guasto fase-neutro nei punti dell'impianto è l'anello della rete più, per ogni cavo, la fase e il neutro. Il guasto fase-PE non è calcolato: nel sistema TT si chiude attraverso il terreno. Con il campo vuoto resta tutto come prima.
+
+Nei file salvati prima della 0.2.43 c'era un solo campo «N/PE»: all'apertura vale per il neutro e per il PE, e dove era vuoto diventa 0, così i risultati sono gli stessi.
 
 Con i motori inclusi, nella corrente massima Z̄1 = Z̄2 = rete ∥ motori (IEC 60909-0, art. 13); nella sequenza zero i motori non entrano, perché il loro centro stella è isolato.
 

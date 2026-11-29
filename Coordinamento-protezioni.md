@@ -26,12 +26,71 @@ Tutto è riportato alla **stessa tensione**, quella del primo interruttore (o de
 - **Potere di interruzione** rispetto alla I″k della sua posizione.
 - **Tempo di intervento** alla corrente massima e alla minima, e confronto con il tempo massimo di interruzione.
 - **Picco lasciato passare** e soglia dei 17 kA dell'esenzione IEC 61439.
-- **Sezione minima protetta**: √(I²t)/K sull'energia più alta tra guasto massimo e minimo, con il K del cavo a valle; senza un cavo a valle è data per il rame in PVC e in EPR/XLPE.
+- **Sezione minima protetta**: √(I²t)/K (CEI 64-8, 434.3.2) sull'energia più alta per tutte le correnti tra il guasto minimo e il massimo del punto, con il K del cavo a valle (materiale e isolante della sua riga); senza un cavo a valle è data per il rame in PVC e in EPR/XLPE. Dove la linea ha la sua verifica, per il sovraccarico la nota rimanda a «Linea protetta». La formula vale per interruzioni entro 5 s: le correnti a cui il dispositivo interviene più tardi sono un sovraccarico e restano fuori, con una nota. È la sola verifica al cortocircuito: per il sovraccarico la portata del cavo I<sub>z</sub> deve essere almeno la corrente nominale o regolata del dispositivo, ed è di solito questa a decidere la sezione.
 - **Cavo protetto**: K²S² ≥ I²t. Il cavo è il tratto che parte dalla posizione del dispositivo; K viene da materiale e isolante (115 Cu/PVC, 143 Cu/EPR-XLPE, 76 Al/PVC, 94 Al/EPR-XLPE).
-- **Cavo al secondario del trasformatore** (tra il secondario e le sbarre), per i dispositivi a monte del trasformatore: guasto sulle sbarre trifase massimo e minimo e, se è compilato il conduttore N/PE, fase-terra minimo (con Yyn e Dzn anche bifase minimo); corrente riportata al primario per leggere il tempo sulla curva, energia riportata al secondario (× rapporto al quadrato) e confrontata con K²S². Se il dispositivo non interviene, il cavo è segnalato come non protetto.
+- **Cavo al secondario del trasformatore** (tra il secondario e le sbarre), per i dispositivi a monte del trasformatore: guasto sulle sbarre trifase massimo e minimo e il guasto monofase minimo, il più basso tra fase-neutro e fase-PE (con Yyn e Dzn anche bifase minimo); corrente riportata al primario per leggere il tempo sulla curva, energia riportata al secondario (× rapporto al quadrato) e confrontata con K²S². Se il dispositivo non interviene, il cavo è segnalato come non protetto.
 - **Avviamento dei motori**: il dispositivo non deve intervenire durante lo spunto, riportato alla sua tensione.
-- **Inserzione del trasformatore**, per i dispositivi ai suoi capi: margine rispetto all'inviluppo I(t) = k·In/√2·e^(−t/τ).
+- **Inserzione dei trasformatori**, per i dispositivi ai loro capi: margine rispetto all'inviluppo totale dei trasformatori accesi, I(t) = Σ k·In/√2·e^(−t/τ), come in Protezioni MT.
 - **Protezione del trasformatore** da parte dell'interruttore: sovraccarico e tenuta termica per 2 s.
+
+## Linea protetta: portata, caduta di tensione e sezione consigliata
+
+I dati si scrivono nella finestra del cavo, che si apre dallo [schema dell'impianto](Impianto): **ogni cavo**, qualunque sia la sua posizione, ha la sezione **Portata e caduta di tensione**. Nella finestra del singolo cavo è già aperta; nella scheda intera si apre con un clic, e resta aperta quando c'è la corrente d'impiego.
+
+Le verifiche di protezione valgono per ogni cavo di bassa tensione: le linee a valle, il cavo al secondario di un trasformatore, il cavo dalla sorgente in una fornitura BT. Per i cavi oltre 1000 V si calcolano la portata, con le tabelle della CEI-UNEL 35027, e la caduta di tensione; le condizioni di sovraccarico della CEI 64-8 non si applicano. La caduta totale somma quella dei cavi a monte alla stessa tensione. Sezione, numero di cavi in parallelo, materiale, isolante, lunghezza e reattanza sono quelli della riga. Nell'estensione:
+
+- **I<sub>b</sub>**, corrente d'impiego, e **cos φ**;
+- **conduttori caricati**: 3 in trifase, 2 in monofase;
+- **ΔU massima**, da 0,5 a 4 %: 1 % per un cavo nuovo;
+- **posa**: le pose della CEI-UNEL 35024/1 (in aria) e della CEI-UNEL 35026 (interrati). Unipolare o multipolare si sceglie una volta sola, nel **Tipo** della riga: con «Unipolare BT» sono proposte le nove pose dei cavi unipolari, con «Multipolare BT» le cinque del cavo multipolare, con «Personalizzato» tutte. Cambiando Tipo la posa passa a quella equivalente (tubo con tubo, aria libera con aria libera, interrato con interrato); lo stesso succede aprendo un file in cui Tipo e posa non concordano. Per i cavi di media tensione le pose sono quelle della CEI-UNEL 35027 (vedi «Cavi di media tensione»);
+- **temperatura ambiente**: dell'aria (riferimento 30 °C) o del terreno (20 °C);
+- **circuiti vicini** e tipo di **raggruppamento** (tabella 4 della 35024/1); per gli interrati distanza tra i circuiti, profondità, resistività termica del terreno e posa direttamente interrata (× 1,15, indicativo);
+- un **fattore aggiuntivo**, per esempio per più passerelle sovrapposte (tabelle 5 e 6);
+- **I<sub>0</sub> a mano**: la portata del costruttore, per i cavi e le sezioni che le tabelle non danno;
+- **θ max di lavoro**: la temperatura che il conduttore non deve superare in servizio. Vuoto: quella dell'isolante (90 °C EPR/XLPE, 70 °C PVC).
+
+Sotto i campi la riga mostra subito la portata I<sub>z</sub> con i fattori usati, la caduta di tensione del tratto e totale, e il dispositivo che protegge la linea con la sezione consigliata. Il dispositivo è il fusibile o l'interruttore posizionato all'inizio della linea; le sue verifiche sono nell'elenco del Coordinamento:
+
+| Verifica | Condizione |
+|---|---|
+| Portata | I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub>, con I<sub>z</sub> = I<sub>0</sub> · k1 · k2 (· k3 · k4) · n; alluminio × 0,78 |
+| Sovraccarico | I<sub>2</sub> ≤ 1,45 · I<sub>z</sub>: I<sub>2</sub> = 1,3 · I<sub>r</sub> (CEI EN 60947-2), 1,45 · I<sub>n</sub> per i modulari (CEI EN 60898), 1,6…2,1 · I<sub>n</sub> per i fusibili gG; i fusibili aM e MT e gli interruttori senza termica non proteggono dal sovraccarico |
+| Neutro e PE ridotti | quando il neutro o il PE hanno sezione minore della fase: l'energia lasciata passare al guasto fase-neutro (o fase-PE) più gravoso, tra il massimo all'inizio della linea e il minimo alla fine, non deve superare K²S² del conduttore (CEI 64-8, 434.3.2 per il neutro, 543.1.1 per il PE) |
+| Guasto a fondo linea | alla corrente di guasto più bassa alla fine della linea (fase-neutro, fase-PE o, senza i due, bifase) intervento entro il tempo massimo e I²t ≤ K²S²: per dispositivi fino a 63 A il tempo della tabella 41.1 della CEI 64-8 per i sistemi TN secondo U<sub>0</sub> (0,4 s a 230 V), oltre 63 A 5 s |
+| Caduta di tensione | √3 · I<sub>b</sub> · L · (R cos φ + X sen φ) / U (2 · I<sub>b</sub> · … / U<sub>0</sub> con due conduttori caricati), con R e X della **CEI-UNEL 35023**: R in corrente alternata a 90 °C (EPR/XLPE) o 70 °C (PVC), X secondo la formazione (unipolari, bipolare, tripolare); sommata ai tratti a monte che hanno I<sub>b</sub> nella loro riga; senza la caduta nel trasformatore |
+| Sezione consigliata | la più piccola delle tabelle che soddisfa insieme portata, sovraccarico, I²t al cortocircuito, guasto a fondo linea (corrente stimata cambiando la resistenza del cavo) e caduta di tensione; se con i cavi in parallelo della linea nessuna sezione basta, propone più cavi per fase (fino a 6) |
+
+**Temperatura del cavo.** Portata, caduta di tensione e verifica I²t considerano il conduttore alla temperatura massima dell'isolante (90 °C EPR/XLPE, 70 °C PVC): è il caso peggiore, a cavo pienamente carico. Con **θ max di lavoro** si può imporre una temperatura più bassa, per esempio 70 °C su un cavo EPR collegato ad apparecchi previsti per 70 °C. Allora:
+
+- la portata si riduce del fattore √((θ − θ<sub>a</sub>) / (θ<sub>max</sub> − θ<sub>a</sub>)), che compare tra i fattori (EPR a 70 °C con ambiente a 30 °C: × 0,82);
+- la caduta di tensione usa la resistenza della 35023 riportata a quella temperatura;
+- la sezione consigliata tiene conto di entrambe.
+
+Una temperatura non superiore a quella ambiente non dà portata; una oltre quella dell'isolante è ignorata, con una nota. La riga mostra anche la temperatura di lavoro stimata con la corrente d'impiego, θ = θ<sub>a</sub> + (θ<sub>max</sub> − θ<sub>a</sub>) · (I<sub>b</sub> / I<sub>z</sub>)², come informazione. La verifica I²t resta con i K della norma. Le correnti di cortocircuito restano a 20 °C (massime) e a θ<sub>e</sub> (minime), secondo la IEC 60909.
+
+**Fuori dalle tabelle** il calcolo prosegue e lo dice:
+
+- sezione che la posa non dà (per esempio 400 mm² multipolare): la portata non è calcolata finché non si scrive I<sub>0</sub> a mano; le altre verifiche e la sezione consigliata restano;
+- temperatura sotto 10 °C: fattore di 10 °C; oltre il limite dell'isolante (PVC 60 °C, EPR 80 °C): nessuna portata, con il motivo;
+- profondità, resistività del terreno, numero di circuiti oltre il campo: valore estremo della tabella, con una nota; se il valore estremo non è cautelativo la verifica è segnata «verifica».
+
+La 35023 dà il rame in EPR fino a 630 mm², il rame in PVC fino a 240 mm² e l'alluminio in EPR (cavi unipolari). Dove non arriva, la verifica lo dice: per l'alluminio in PVC e il rame in PVC oltre 240 mm² la R dell'altra tabella è riportata alla temperatura giusta; per le sezioni che nessuna tabella dà la R è calcolata dalla resistività; se manca la reattanza della formazione si usa la X scritta nella riga. Le correnti di cortocircuito non cambiano: restano calcolate secondo la IEC 60909.
+
+### Cavi di media tensione
+
+Con il Tipo **«Unipolare MT»** o **«Tripolare MT»** la portata viene dalla **CEI-UNEL 35027** (cavi isolati in gomma G7, 90 °C, da 10 a 300 mm²):
+
+- **posa**: i metodi della norma, con il suo riferimento tra parentesi (A5, C2, D5, E4…): in aria libera, su parete, in tubo, direttamente interrati, in tubi interrati. I circuiti vicini sono già nella posa (due o tre terne, due o tre cavi tripolari): non c'è un fattore di raggruppamento a parte;
+- **tensione di isolamento**: da 3,6/6 a 18/30 kV. Lasciata «secondo la tensione» è la più bassa che copre la tensione del cavo (8,7/15 kV a 15 kV; la 6/10 kV è assimilata alla 8,7/15 kV); si indica quando il cavo ha un isolamento superiore, per esempio 12/20 kV su una rete a 15 kV;
+- **temperatura** dell'aria (riferimento 30 °C, fino a 65 °C) o del terreno (20 °C, fino a 35 °C);
+- interrati: **profondità** (riferimento 0,8 m, fino a 1,5 m) e **resistività termica** (riferimento 1,5 K·m/W, da 1 a 2,5); per due o tre cavi tripolari direttamente interrati la **distanza** di 70 o 250 mm;
+- alluminio × 0,78; con più cavi in parallelo per fase va scelta una posa con lo stesso numero di terne, altrimenti compare un avviso.
+
+La caduta di tensione usa la resistenza calcolata dalla resistività e la X scritta nei dati del cavo, perché la CEI-UNEL 35023 vale fino a 1 kV. La sezione consigliata non è calcolata. Cavi con altro isolamento, o sezioni fuori tabella: portata I<sub>0</sub> a mano.
+
+Con il Tipo **«Linea aerea»** le tabelle delle portate non valgono: i campi della posa non compaiono e la portata è solo quella scritta a mano (I<sub>0</sub>, con il fattore aggiuntivo); la sezione consigliata non è calcolata e la caduta di tensione usa la resistenza calcolata e la X scritta nei dati della linea.
+
+Il riquadro **Linea protetta** tra i risultati del dispositivo riassume I<sub>z</sub>, caduta di tensione totale e sezione consigliata. Vale per ogni cavo di bassa tensione che parte dal punto del dispositivo; per un cavo di media tensione riporta portata e caduta di tensione.
 
 ## Corrente condizionata
 
@@ -76,15 +135,34 @@ La corrente nella fase MT più carica, rispetto a quella del cavo riportata con 
 
 Per questo il guasto fase-terra è spesso il più gravoso: il cavo porta tutta la corrente, il dispositivo a monte ne vede una parte e interviene più tardi. Lo stesso criterio sceglie il «guasto minimo BT riportato al primario» copiato in [Protezioni MT](Protezioni-MT).
 
-## Mostrare o nascondere le curve
+## Opzioni dei grafici e delle verifiche
 
-Le levette «mostra i fusibili nei grafici» e «mostra gli interruttori nei grafici» tolgono solo le curve dai grafici: risultati e verifiche restano. Per escludere i dispositivi dai calcoli si usa «includi» nelle schede Fusibili e Interruttori del modulo [Impianto](Impianto).
+Sotto i grafici, prima dei risultati e delle verifiche, c'è il riquadro **Opzioni dei grafici e delle verifiche**, fatto come quello di [Protezioni MT](Protezioni-MT): un clic sul titolo lo chiude e ne lascia il riepilogo. Ha tre gruppi.
+
+- **Curve e tempo massimo.** Le levette «mostra i fusibili nei grafici» e «mostra gli interruttori nei grafici» tolgono solo le curve dai grafici: risultati e verifiche restano (per escludere i dispositivi dai calcoli si usa «includi» nelle schede Fusibili e Interruttori del modulo [Impianto](Impianto)). Il **tempo massimo di interruzione** si scrive in **millisecondi**; le frecce lo cambiano di 10 ms alla volta.
+- **Trasformatori.** «Inserzione totale dei trasformatori scelti» sovrappone alle curve la somma degli inviluppi di inserzione dei trasformatori accesi nell'elenco **Trasformatori considerati**, una levetta per trasformatore. Un dispositivo a monte è confrontato con i trasformatori che alimenta, uno sui morsetti secondari o sulle sbarre con quelli a cui è collegato; con i trasformatori in serie contano quelli del livello del dispositivo. Per vedere l'inserzione di un solo trasformatore basta spegnere gli altri. «Protezione dei trasformatori scelti da parte dell'interruttore A» verifica sovraccarico e tenuta al cortocircuito: un interruttore sul ramo di un trasformatore acceso verifica quello, altrimenti tutti i trasformatori accesi che lavorano alla sua tensione, ognuno con il suo nome.
+- **Motori.** «Spunto dei motori scelti», la durata dell'avviamento e l'elenco **Motori considerati**: ogni motore acceso ha la sua curva di spunto e la sua verifica.
+
+I gruppi dei trasformatori e dei motori compaiono solo se l'impianto ne ha. Nei file salvati prima della 0.2.42, dove si sceglieva un solo trasformatore e un solo motore da un menu, restano accesi quelli.
 
 ## Scelta e regolazione accanto alle curve
 
-Fusibili e interruttori si aggiungono e si scelgono nelle loro schede, che si aprono con i pulsanti **Fusibili** e **Interruttori** della barra laterale: la scheda compare in un riquadro accanto alla pagina, quindi accanto alle curve. Per ogni dispositivo: nome, posizione, tensione e correnti (dal punto, se lasciate vuote) e, subito sotto, tipo e taglia per i fusibili oppure serie, esecuzione, taglia e regolazioni (Ir, tr, curva, Isd, tsd, I²t, Ii) per gli interruttori. Le curve si aggiornano a ogni scelta.
+Fusibili e interruttori si aggiungono con **+ Aggiungi** nello [schema dell'impianto](Impianto) e si scelgono con un clic sul loro nome: la finestra del dispositivo compare a destra, accanto alle curve. Per ogni dispositivo: nome e **Posizione**, cioè il punto dell'impianto da cui prende tensione e correnti. Scegliendo **Manuale (non collegato all'impianto)** compaiono i campi per scrivere a mano tensione, I″k, ip e corrente minima: il dispositivo non entra nello schema né nella corrente condizionata. Poi, subito sotto, tipo e taglia per i fusibili oppure serie, esecuzione, taglia e regolazioni (Ir, tr, curva, Isd, tsd, I²t, Ii) per gli interruttori. Le curve si aggiornano a ogni scelta.
 
-Spunto del motore, inserzione del trasformatore e tempo massimo di interruzione si scelgono **una volta sola** e valgono per tutti i dispositivi. Le levette dello spunto e dell'inserzione compaiono solo se nel modulo Impianto sono inclusi motori o trasformatori; lo stesso vale per inserzione e tenuta in Protezioni MT.
+Spunto dei motori, inserzione dei trasformatori e tempo massimo di interruzione si scelgono **una volta sola**, nelle [opzioni dei grafici e delle verifiche](#opzioni-dei-grafici-e-delle-verifiche), e valgono per tutti i dispositivi.
+
+## Regolazioni trascinabili sul grafico
+
+Sulle curve degli interruttori con sganciatore regolabile compaiono delle **maniglie**: un pallino con doppia freccia, ↔ per le soglie di corrente (Ir, Isd, Ii) e ↕ per i tempi (tr, tsd). Si trascinano lungo il loro asse; la maniglia si ferma solo sui valori offerti dallo sganciatore e aggiorna in diretta il campo, le curve e le verifiche. Compaiono solo le regolazioni che hanno più di un valore. Al tocco serve una pressione prolungata, così lo scorrimento della pagina resta libero. Se due maniglie cadrebbero una sull'altra, la seconda si scosta e un filo tratteggiato la lega al suo punto.
+
+Sui grafici si lavora anche con il mouse:
+
+- **Zoom**: Ctrl + rotella ingrandisce attorno al cursore; un clic sulla scritta «zoom attivo» in alto a destra torna al campo intero. La rotella da sola scorre la pagina.
+- **Finestra separata**: il doppio clic apre il grafico in un'altra finestra, da portare per esempio a tutto schermo su un secondo monitor. La copia segue la pagina e lì funzionano anche zoom e maniglie.
+- **Annulla**: Ctrl+Z riporta indietro l'ultimo spostamento di una maniglia, se il cursore non è in un campo di testo.
+- **Nascondere le maniglie**: Ctrl+clic sul grafico (⌘+clic sul Mac) nasconde le maniglie di quel grafico, per leggere meglio le curve; un altro Ctrl+clic le rimostra. In alto a destra resta la scritta «maniglie nascoste».
+
+I grafici restano alla loro misura e centrati anche sugli schermi larghi. Maniglie e zoom ci sono solo a schermo: il PDF non cambia.
 
 ## Tratteggi delle curve
 

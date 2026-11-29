@@ -8,7 +8,7 @@ Stanno in `prove/` nel repository.
 
 | File | Che cos'è |
 |---|---|
-| `casi/` | 118 casi campione nel formato di «Salva tutto» |
+| `casi/` | 118 casi campione nel formato di «Salva» |
 | `riferimento.json` | i risultati della versione di riferimento, più l'impronta della banca dati |
 | `prova.py` | apre ogni caso nel programma, raccoglie i risultati e li confronta |
 | `impronta.js` | che cosa viene raccolto da ogni modulo |
