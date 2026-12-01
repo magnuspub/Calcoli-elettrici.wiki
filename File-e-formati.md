@@ -39,6 +39,8 @@ Dalla 0.2.38 ogni trasformatore ha il campo `st`, il suo stadio: vuoto per il pr
 
 Dalla 0.2.44 ogni quadro ha il campo `sTipo`: il nome del sezionatore generale scelto dalla banca dati (vuoto o assente: dati scritti a mano, come nei file precedenti). I dati di targa restano salvati nei campi di sempre (`sIn`, `sIcw`, `stcw`, `sIcm`).
 
+Dalla 0.2.45 ogni quadro ha i campi `bTipo` e `d1Tipo`, `d2Tipo`, `d3Tipo`: la sigla del ripartitore scelto dalla banca dati per le sbarre principali e per ogni gruppo di sbarre derivate (vuoto o assente: dati scritti a mano, come nei file precedenti). I dati di targa restano nei campi di sempre (`bIcw`, `btcw`, `bIpk`, `d1Icw`…).
+
 Dalla 0.2.43 ogni cavo ha due campi al posto di `Sn` da solo: `Sn` è la sezione del **neutro** e `Spe` quella del **PE** (`cSn` e `cSpe` per il cavo al secondario di un trasformatore). Vuoto: sezione della CEI 64-8; `0`: conduttore assente o non noto. Nei file precedenti manca `Spe`: all'apertura il valore di `Sn` vale per tutti e due e il vuoto diventa `0`. La Sorgente ha in più `Ik1Q` e `rx1Q`, la corrente fase-neutro della rete e il suo R/X per le forniture trifase in bassa tensione (assenti o vuoti: non calcolato).
 
 Dalla 0.2.42 il modulo Coordinamento salva `trasformatoriEsclusi` e `motoriEsclusi`: le posizioni, nell'elenco dell'impianto, dei trasformatori e dei motori con la levetta spenta (come `trasformatoriEsclusi` di Protezioni MT). I file precedenti hanno `trasformatore` e `motore`, la posizione dell'unico scelto dal menu: all'apertura resta acceso solo quello. Il tempo massimo di interruzione resta in `co_tmax`, in secondi, anche se sullo schermo si scrive in millisecondi.

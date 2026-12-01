@@ -9,10 +9,36 @@ Riferimenti: **CEI 0-16** e **IEC 60255-151**.
 ## Che cosa contiene
 
 - Protezioni di **fase (50/51)** e di **terra (51N, 67N)**, con più protezioni in cascata per verificare la selettività tra loro.
-- **Curve** a tempo indipendente (DT) e a tempo dipendente: IEC normalmente inversa, molto inversa, estremamente inversa, a tempo lungo e corto; ANSI; curve RI e RD.
+- **Curve** a tempo indipendente (DT) e a tempo dipendente: IEC normalmente inversa, molto inversa, estremamente inversa, a tempo lungo e corto; ANSI; curve RI e RD; le tre curve IEEE del REF610.
 - **Curva limite del distributore**, compresa la soglia I> a tempo dipendente quando richiesta.
 - **Interruttori BT** riportati alla tensione MT, per la selettività tra protezione generale MT e interruttore generale BT.
 - **Corrente di inserzione** complessiva dei trasformatori e **tenuta al cortocircuito** del trasformatore, da confrontare con le curve.
+
+## Relè
+
+In ogni protezione si sceglie il **relè**: Generico, ABB REF610, ABB REF615, Thytronic NA016. Scelto il relè, la scheda mostra **solo quello che quel relè ha**.
+
+| | Generico | REF610 | REF615 | NA016 |
+|---|---|---|---|---|
+| I> | tutte le curve | indipendente, 4 IEC, RI, RD, 3 IEEE | tutte le curve della serie 615 | solo IEC A, B, C |
+| I>> | tutte le curve | indipendente | indipendente, IEC A, B, C, ANSI estremamente e normalmente inversa | indipendente |
+| I>>> | tutte le curve | indipendente | indipendente | indipendente |
+| I0>, I0>> | tutte le curve | I0> come I>, I0>> indipendente | tutte le curve della serie 615 | indipendente |
+| 67N | sì | no | sì | no |
+| Fase direzionale (67) | sì | no | sì | no |
+| Blocco di seconda armonica | sì | no | sì | no |
+| Tempo minimo delle curve | regolabile | non c'è | regolabile (20 ms) | fisso 0,1 s |
+
+- I campi di soglia, tempo e moltiplicatore prendono i **limiti di regolazione** del relè (per esempio REF610: I> 0,30…5,00 × In, 0,30…2,50 × In con curva dipendente; k 0,05…1; n 1…15). Un valore fuori campo resta com'è, il campo si colora e sotto le soglie compare l'elenco di quello che esce dalle possibilità del relè. «Generico» non ha limiti.
+- Anche il **passo** segue il relè, nelle frecce dei campi e nelle maniglie dei grafici. NA016: 0,001 × In sotto 1 × In, 0,01 fino a 10, 0,1 oltre; tempi a 0,01 s fino a 10 s, 0,1 s fino a 100 s, 1 s oltre. REF615: 0,01 × In in fase, 0,005 × In a terra (0,01 oltre 5 × In), 10 ms sui tempi. Con le regolazioni in ampere il passo è riportato al primario del TA o del TO. Per il relè generico e per il REF610, il cui manuale non riporta il passo, restano i passi del programma. Un valore si può comunque scrivere a mano.
+- **Cambiando relè a mano**, le soglie che il nuovo relè non ha vengono spente, le curve non previste passano alla prima curva del relè e la direzione viene tolta: la scheda dice che cosa è cambiato.
+- **Aprendo un file** scritto prima, o con regolazioni che il relè non ha, niente viene toccato: la curva non prevista resta nell'elenco con la dicitura «non prevista dal relè», la soglia che il relè non ha resta visibile finché è attiva, e tutto è segnalato sotto le soglie.
+
+**REF610.** Le curve sono quelle del manuale tecnico: quattro IEC, RI e RD con moltiplicatore k, tre IEEE con costanti proprie e moltiplicatore n da 1 a 15. Al tempo calcolato dalle curve dipendenti sono sommati **30 ms**, come indica il manuale (filtro, rilevamento e contatto di uscita). Le curve IEC restano costanti oltre 20 volte la soglia e la RD oltre 40; la misura arriva a 50 × In per la fase e a 20 × In per la terra. Non sono considerati il raddoppio automatico di I>> e I0>> all'inserzione e il blocco della I> dipendente da parte di I>> o I>>>. Le tarature si scrivono a mano: non c'è un'importazione da file.
+
+**NA016.** Segue il manuale: I> solo a tempo dipendente con le curve IEC A, B, C (partenza a 1,1 volte la soglia, tempo minimo fisso 0,1 s, curva costante oltre 20 volte la soglia), le altre soglie a tempo indipendente. Con i TA tradizionali la misura arriva a **40 In**: con I> oltre 2 In la curva si ferma prima di 20 volte la soglia (a 16 volte con 2,5 In) e sopra 40 In il tempo non scende più. La versione con ingressi da LPCT, dove la misura arriva a 12,5 kA primari, non è considerata. La precisione sulle soglie è ±4 % della soglia **più ±1 % di In**: la seconda parte è la «quota fissa» delle tolleranze.
+
+Come protezione generale, la precisione dei tempi del REF610 (±2 % o ±25 ms) supera il limite della CEI 0-16 (3 % ± 20 ms) sulle soglie rapide: la verifica della precisione lo segnala.
 
 ## Dati e tarature del distributore
 
@@ -33,7 +59,7 @@ Con le levette si scelgono i trasformatori (inserzione e tenuta, sommate) e i fu
 
 ## Regolazioni trascinabili sul grafico
 
-Su ogni soglia attiva (fase, terra, 67N) ci sono due **maniglie**: ↔ per la corrente, ↕ per il tempo (o il moltiplicatore, per le curve a tempo inverso). Lo scatto è arrotondato a un passo: 5 A per la fase (1 A sotto 100 A), 0,5 A per la terra (0,1 A sotto 10 A), 0,05 × In e 0,01 × In se la soglia è in multipli, 10 ms per i tempi. Una soglia non scavalca quelle vicine e un tempo non esce dal campo in cui la soglia conta. Se due maniglie si sovrappongono, la seconda si scosta e un filo la lega al suo punto. Al tocco serve una pressione prolungata.
+Su ogni soglia attiva (fase, terra, 67N) ci sono due **maniglie**: ↔ per la corrente, ↕ per il tempo (o il moltiplicatore, per le curve a tempo inverso). Lo scatto è arrotondato a un passo: 5 A per la fase (1 A sotto 100 A), 0,5 A per la terra (0,1 A sotto 10 A), 0,05 × In e 0,01 × In se la soglia è in multipli, 10 ms per i tempi. Una soglia non scavalca quelle vicine e un tempo non esce dal campo in cui la soglia conta; soglia, tempo e moltiplicatore non escono nemmeno dal campo di regolazione del relè scelto. Se due maniglie si sovrappongono, la seconda si scosta e un filo la lega al suo punto. Al tocco serve una pressione prolungata.
 
 Sui grafici si lavora anche con il mouse:
 
@@ -100,7 +126,8 @@ Alcune sezioni sono a scomparsa, per tenere la pagina leggibile; si aprono con u
 Per la protezione generale le verifiche seguono la norma:
 
 - **Limiti del distributore**: la conformità si giudica sulle tarature, che devono essere uguali o minori dei valori comunicati (CEI 0-16, C.3.2.5 e Allegato G). Il tempo comunicato è di estinzione: ritardo del relè più apertura dell'interruttore.
-- **Precisione del relè**: gli errori inseriti nella scheda della protezione si confrontano con i limiti della norma per la protezione generale (C.2.4.1 e C.2.4.2): 5 % sulle soglie e 3 % ± 20 ms sui tempi, calcolati per ogni soglia a tempo indipendente al ritardo impostato. Se li superano, la verifica diventa «da verificare»: fa fede la dichiarazione di conformità del relè.
+- **Precisione del relè**: gli errori inseriti nella scheda della protezione si confrontano con i limiti della norma per la protezione generale (C.2.4.1 e C.2.4.2): 5 % sulle soglie e 3 % ± 20 ms sui tempi, calcolati per ogni soglia a tempo indipendente al ritardo impostato; se il relè ha una quota fissa sulle soglie, anche il 5 % è controllato soglia per soglia, sommando le due parti. Se li superano, la verifica diventa «da verificare»: fa fede la dichiarazione di conformità del relè.
+- **Fascia di tolleranza delle soglie**: errore del relè in percentuale della soglia, più errore del TA (fase) o del TO (terra), più la **quota fissa** del relè in percentuale della corrente nominale. La quota fissa pesa sulle soglie basse: con 1 % di In una soglia a 0,5 In ha 2 % in più, una soglia di terra a 0,02 In ha 50 % in più. NA016: 1 % (dal manuale); gli altri relè: 0. Il campo si può modificare, per esempio secondo la dichiarazione di conformità del relè.
 - **Caso peggiore**: con le fasce di tolleranza attive, la verifica dei limiti del distributore indica anche se il bordo più lento della fascia (soglia e tempo aumentati degli errori di relè e TA o TO) esce dal limite. La norma lo ammette, perché valuta le prove al netto delle tolleranze; il programma indica comunque le tarature che lo terrebbero dentro: soglia ≤ limite / (1 + errore) e ritardo ≤ (tempo di estinzione − apertura − quota fissa) / (1 + errore percentuale).
 
 I TA di fase devono essere di classe 5P e lineari fino ad almeno 9 kA primari (C.2.1.1): il loro errore entra nella fascia, la loro idoneità si verifica a parte.

@@ -20,10 +20,12 @@ Tutte le formule usate dal programma, con il riferimento di norma. Sono le stess
 - I_th = I″k·√(m + n), con m = [e^(4fT_k·ln(κ−1)) − 1]/[2fT_k·ln(κ−1)] e n = 1
 - Fattore di tensione c (Tab. 1): BT c_max 1,05 e c_min 0,95; MT c_max 1,10 e c_min 1,00
 
-**Picco in rete magliata**
+**Picco in rete magliata** (rami in parallelo di impedenze diverse, IEC 60909-0:2026, 8.2)
 
 - metodo **B**: i_p = 1,15·κ·√2·I″k, limitato a 1,8 (BT) e 2,0 (MT); il fattore 1,15 si applica solo se un ramo in parallelo ha R/X ≥ 0,3 (8.1.2 b)
 - metodo **C**: frequenza equivalente f_c = 20 Hz — reattanze ×0,4, R/X = (R_c/X_c)·(f_c/f), poi κ_c dalla formula di κ
+- rami in parallelo **uguali**: guasto alimentato da una sola parte, κ dalla formula con R/X nel punto, senza 1,15 e senza metodo (8.1); dentro un ramo i percorsi sono diversi e vale il metodo
+- I_th: fattore m dal κ della formula nel punto, senza 1,15 (art. 14), anche nei punti di ramo
 
 ## Guasto bifase, fase-terra e monofase
 

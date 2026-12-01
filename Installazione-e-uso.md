@@ -23,7 +23,7 @@ Dove tenerlo: in una cartella di progetto, su una chiavetta, in una cartella sin
 - **Passando con il mouse su un nome** (un campo, un titolo, un pulsante, una scheda, una voce di menù) compare la sua descrizione, con il riferimento di norma quando serve. **Descrizioni** mostra o nasconde le spiegazioni estese dei moduli e delle schede. Su telefono e tablet la descrizione compare toccando il nome.
 - I risultati si aggiornano a ogni modifica: non c'è un pulsante «calcola».
 - I grafici occupano la larghezza disponibile. Un **doppio clic** su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica: si può tenere su un secondo schermo. La finestra si chiude insieme alla pagina.
-- La pagina si adatta allo schermo del telefono e del tablet: lo schema diventa una striscia in basso, con la tensione e i punti di guasto scritti in verticale per far posto agli oggetti; la finestra di un oggetto sale dal basso.
+- La pagina si adatta allo schermo del telefono e del tablet: lo schema diventa una striscia in basso, con la tensione e i punti di guasto scritti in verticale per far posto agli oggetti; la finestra di un oggetto sale dal basso. Fino a 760 px di larghezza i moduli non hanno il riquadro esterno: resta il titolo con una riga sotto, e il contenuto usa quasi tutta la larghezza dello schermo.
 - Il tema chiaro o scuro segue l'impostazione del sistema operativo.
 
 ## Salvare il lavoro
@@ -60,7 +60,9 @@ Il pulsante **Aggiornamenti** della barra degli strumenti porta al riquadro in f
 Quando c'è una versione nuova compaiono due pulsanti:
 
 - **Scarica** mette il file nuovo nella cartella dei download: lo sposti tu al posto di quello in uso;
-- **Sostituisci questo file…** chiede la cartella in cui si trova il file aperto, vi lascia una copia della versione attuale (`Calcoli_elettrici_bak_0.1.27.html`), riscrive il file e ricarica la pagina. Lo fanno solo Chrome ed Edge: altrove il pulsante non compare.
+- **Sostituisci questo file…** chiede di indicare il file aperto nella pagina e prepara la versione nuova; poi compare **Conferma la sostituzione**: il browser chiede il permesso di salvare le modifiche, la versione attuale viene scaricata in copia nella cartella dei download (`Calcoli_elettrici_bak_0.2.45.html`), il file viene riscritto e la pagina si ricarica. Lo fanno solo Chrome ed Edge: altrove il pulsante non compare.
+
+Fino alla 0.2.45 «Sostituisci questo file…» chiedeva la cartella, e il browser rifiuta le cartelle Download, Desktop e Documenti con l'avviso «contiene file di sistema». Chi ha una di quelle versioni in una di quelle cartelle aggiorna una volta con **Scarica** (oppure sposta il file in una sottocartella); dalla 0.2.46 la sostituzione funziona anche lì.
 
 L'aggiornamento riscrive tutto il file, curve e tabelle comprese: se le hai modificate con «Gestione curve» tieni da parte la tua copia.
 

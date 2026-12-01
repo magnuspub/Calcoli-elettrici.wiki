@@ -30,10 +30,14 @@ Ogni parte si può escludere con l'interruttore «includi»: si calcola così an
 
 **Fattori di tensione per livello** (dalla 0.2.39). Nella IEC 60909-0 il fattore c appartiene alla tensione nominale del punto in cui si applica, e il programma lo usa in tre posti: nel punto di guasto, con il c del suo livello (sorgente equivalente c·U n/√3, art. 5.2.2); nell'impedenza della rete, con il c del livello della sorgente (art. 6.7); nella correzione K T, con il c max del livello collegato al lato bassa tensione di quel trasformatore (art. 6.3.3). I valori vengono dalla Tabella 1 e si possono cambiare livello per livello. La nota della tabella dice che c max·U n non dovrebbe superare la tensione massima U m delle apparecchiature: il programma non cambia i valori da solo (l'esempio della IEC TR 60909-4 usa 1,10 a 33 kV, dove si supera U m = 36 kV di poco), ma lo segnala sotto i campi con il valore che la rispetta, per esempio 1,098 a 132 kV. Oltre U m = 420 kV la norma non definisce i fattori.
 
-**Picco in rete magliata.** Con più rami in parallelo:
+**Picco in rete magliata.** Con più rami in parallelo di impedenze diverse il guasto è «alimentato da più parti» (IEC 60909-0:2026, 8.2) e vale il metodo scelto:
 
 - **metodo B**: i p = 1,15·κ·√2·I″k, limitato a 1,8 (BT) e 2,0 (MT). Il fattore 1,15 si applica solo se almeno un ramo in parallelo ha R/X ≥ 0,3 (IEC 60909-0, 8.1.2 b);
 - **metodo C**: frequenza equivalente 20 Hz, più aderente e in genere leggermente più alto.
+
+Con rami in parallelo **uguali** (trasformatori identici con gli stessi cavi, entro l'1 per mille) il guasto resta «alimentato da una sola parte» (art. 8.1): dalla 0.2.48 il picco usa κ dalla formula con R/X nel punto, senza il fattore 1,15 e senza metodo, e un avviso lo dice. Fanno eccezione i punti dentro un ramo, per esempio i morsetti secondari di un trasformatore in parallelo: lì i due percorsi della corrente sono diversi e il metodo vale sempre.
+
+**Corrente termica nei punti di ramo.** Nei punti di ramo dei trasformatori in parallelo (fine cavo del primario, morsetti secondari) I th usa il fattore m calcolato con il κ del punto stesso, dalla formula e senza 1,15 (art. 14). Fino alla 0.2.47 usava quello delle sbarre.
 
 ## Andamento della corrente di cortocircuito
 
