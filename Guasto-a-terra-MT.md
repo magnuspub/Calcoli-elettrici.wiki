@@ -1,4 +1,4 @@
-# Modulo Verifica guasto a terra MT
+# Modulo Guasto a terra MT
 
 Visibile solo con fornitura in media tensione. Corrente di guasto a terra e tempo di eliminazione, lasciati vuoti, sono quelli comunicati dal distributore nel modulo [Protezioni MT](Protezioni-MT); un valore scritto a mano prevale.
 

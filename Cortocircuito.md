@@ -1,4 +1,4 @@
-# Modulo Calcolo corrente di cortocircuito
+# Modulo Cortocircuito
 
 I componenti della rete (sorgente, trasformatori, linee, motori) si descrivono nel modulo [Impianto](Impianto); qui restano il sistema, il fattore di tensione e i risultati.
 
@@ -80,7 +80,7 @@ Uno o più tratti in serie dalla sorgente al punto di guasto. Per ogni tratto: n
 
 ## Motori asincroni
 
-Uno o più motori o gruppi di motori che alimentano il guasto: potenza, tensione, cos φ·η, rapporto di spunto I avv/I r, R/X, coppie polari e tempo minimo di apertura.
+Uno o più motori o gruppi di motori che alimentano il guasto: potenza, tensione, cos φ·η, rapporto di spunto I avv/I r, R/X, coppie polari e tempo minimo di apertura. Nella stessa scheda ci sono anche la **durata dell'avviamento t<sub>avv</sub>** e il **picco iniziale k<sub>p</sub>**, che non entrano nel cortocircuito ma disegnano la curva di avviamento del motore nel [Coordinamento](Coordinamento-protezioni).
 
 Incidono soprattutto su **I″k** e **i p**; il contributo decade su **I b** (fattori μ e q) ed è nullo su **I k** a regime. Ogni motore ha la sua **Posizione**: il punto dell'impianto a cui è collegato (se non si sceglie, la fine dell'ultima linea). Negli altri punti il suo contributo arriva attraverso gli elementi che lo separano dal punto. Nello schema del PDF ogni motore è disegnato nel suo punto; nel foglio Excel, quando i motori non sono tutti alla fine dell'ultima linea, i loro contributi sono valori calcolati dal programma e non formule.
 

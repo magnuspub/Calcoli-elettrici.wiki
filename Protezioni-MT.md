@@ -1,4 +1,4 @@
-# Modulo Progettazione protezioni MT
+# Modulo Protezioni MT
 
 Visibile solo con fornitura in media tensione (sorgente dell'[Impianto](Impianto) oltre 1000 V).
 
@@ -127,6 +127,7 @@ Per la protezione generale le verifiche seguono la norma:
 
 - **Limiti del distributore**: la conformità si giudica sulle tarature, che devono essere uguali o minori dei valori comunicati (CEI 0-16, C.3.2.5 e Allegato G). Il tempo comunicato è di estinzione: ritardo del relè più apertura dell'interruttore.
 - **Precisione del relè**: gli errori inseriti nella scheda della protezione si confrontano con i limiti della norma per la protezione generale (C.2.4.1 e C.2.4.2): 5 % sulle soglie e 3 % ± 20 ms sui tempi, calcolati per ogni soglia a tempo indipendente al ritardo impostato; se il relè ha una quota fissa sulle soglie, anche il 5 % è controllato soglia per soglia, sommando le due parti. Se li superano, la verifica diventa «da verificare»: fa fede la dichiarazione di conformità del relè.
+- **Errori del relè, del TA e del TO**: la sezione è chiusa e accanto al titolo ne riassume i valori; si apre con un clic. Le soglie spente stanno su una riga sola e la direzione (67) è accanto al suo nome; la descrizione del relè compare con **Descrizioni**.
 - **Fascia di tolleranza delle soglie**: errore del relè in percentuale della soglia, più errore del TA (fase) o del TO (terra), più la **quota fissa** del relè in percentuale della corrente nominale. La quota fissa pesa sulle soglie basse: con 1 % di In una soglia a 0,5 In ha 2 % in più, una soglia di terra a 0,02 In ha 50 % in più. NA016: 1 % (dal manuale); gli altri relè: 0. Il campo si può modificare, per esempio secondo la dichiarazione di conformità del relè.
 - **Caso peggiore**: con le fasce di tolleranza attive, la verifica dei limiti del distributore indica anche se il bordo più lento della fascia (soglia e tempo aumentati degli errori di relè e TA o TO) esce dal limite. La norma lo ammette, perché valuta le prove al netto delle tolleranze; il programma indica comunque le tarature che lo terrebbero dentro: soglia ≤ limite / (1 + errore) e ritardo ≤ (tempo di estinzione − apertura − quota fissa) / (1 + errore percentuale).
 

@@ -19,7 +19,7 @@ Il punto a monte di un trasformatore e quello prima di un dispositivo coincidono
 
 ## La finestra di un oggetto
 
-Mostra solo i dati dell'oggetto scelto. In alto: il nome, le frecce **↑ ↓** per spostarlo di un posto, **tutta la scheda** per vedere anche gli altri oggetti dello stesso tipo e la levetta «includi», **chiudi** (anche con il tasto Esc).
+Mostra solo i dati dell'oggetto scelto. In alto: il nome, le frecce **↑ ↓** per spostarlo di un posto, **tutta la scheda** per vedere anche gli altri oggetti dello stesso tipo e la levetta «includi», **chiudi** (anche con il tasto Esc). Nel riquadro di ogni oggetto la **✕** rossa in alto a destra lo toglie dall'impianto: è nello stesso posto per trasformatori, linee, motori, quadri, interruttori, fusibili e protezioni.
 
 Per fusibili e interruttori, sotto i dati ci sono le curve tempo-corrente. Su uno schermo largo la finestra sta accanto al modulo aperto, così i dati si cambiano guardando grafici e risultati.
 
@@ -89,7 +89,7 @@ Il **circuito** di un dispositivo è ciò che sta a valle della sua posizione: i
 
 ## La levetta «includi»
 
-Ogni tipo di oggetto ha la levetta **«includi»**, che si vede con «tutta la scheda»: spenta, gli oggetti restano scritti ma non contano nel calcolo e non compaiono nello schema. Si riattivano dalla stessa levetta oppure con **+ Aggiungi**.
+Ogni tipo di oggetto ha la levetta **«includi»**, che si vede con «tutta la scheda»: spenta, gli oggetti restano scritti ma non contano nel calcolo e non compaiono nello schema. Si riattivano dalla stessa levetta oppure con **+ Aggiungi**. Vale anche per la sorgente: quando è esclusa, in «+ Aggiungi» compare la voce **Sorgente**, che la rimette nello schema con i dati di prima.
 
 ## Le tensioni
 

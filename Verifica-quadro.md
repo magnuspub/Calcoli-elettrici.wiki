@@ -1,4 +1,4 @@
-# Modulo Verifica cortocircuito quadri elettrici IEC 61439
+# Modulo Verifica quadro
 
 Cortocircuito dei quadri di bassa tensione secondo la **CEI EN IEC 61439-1**. Il modulo fa due cose:
 

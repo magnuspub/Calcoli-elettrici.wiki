@@ -19,11 +19,13 @@ Dove tenerlo: in una cartella di progetto, su una chiavetta, in una cartella sin
 ## Usare la pagina
 
 - **In alto** c'è la barra degli strumenti: Apri, Salva, PDF, Excel, Descrizioni, Aggiornamenti. Sotto, le **schede dei moduli**: se ne vede uno alla volta. A destra, **Norme e formule** apre la pagina con le norme di riferimento e le formule usate dal programma, e **Tutti i moduli** mostra i moduli in fila in una pagina sola, con norme e formule in fondo.
-- **A sinistra** c'è lo [schema dell'impianto](Impianto): con **+ Aggiungi** si inseriscono gli oggetti, un clic su un oggetto apre la sua finestra a destra.
+- **A sinistra** c'è lo [schema dell'impianto](Impianto): con **+ Aggiungi** si inseriscono gli oggetti, un clic su un oggetto apre la sua finestra a destra. Rischio da fulmine, Relazioni e Norme e formule non usano lo schema, che lì non compare.
+- **Le stesse regole in tutti i moduli**: il titolo comincia con il nome della scheda; i campi si chiamano «nome simbolo (unità)» e hanno tutti la stessa altezza; le scelte sì/no sono levette; le sezioni che si aprono e chiudono hanno ▸ (chiusa) e ▾ (aperta), le spiegazioni sono link blu; i titoli dei risultati e delle sezioni sono in maiuscolo, ma simboli e unità restano scritti come sono (mΩ resta mΩ); l'esito di ogni verifica è un'etichetta: **✓ ok**, **verifica**, **✗ no**; la ✕ rossa in alto a destra di un riquadro toglie l'oggetto.
+- La **riga di stato** sotto le schede conferma l'apertura di un file e sparisce dopo qualche secondo; un avviso resta finché non ci si fa clic sopra.
 - **Passando con il mouse su un nome** (un campo, un titolo, un pulsante, una scheda, una voce di menù) compare la sua descrizione, con il riferimento di norma quando serve. **Descrizioni** mostra o nasconde le spiegazioni estese dei moduli e delle schede. Su telefono e tablet la descrizione compare toccando il nome.
 - I risultati si aggiornano a ogni modifica: non c'è un pulsante «calcola».
 - I grafici occupano la larghezza disponibile. Un **doppio clic** su un grafico lo apre in un'altra finestra, che resta aggiornata a ogni modifica: si può tenere su un secondo schermo. La finestra si chiude insieme alla pagina.
-- La pagina si adatta allo schermo del telefono e del tablet: lo schema diventa una striscia in basso, con la tensione e i punti di guasto scritti in verticale per far posto agli oggetti; la finestra di un oggetto sale dal basso. Fino a 760 px di larghezza i moduli non hanno il riquadro esterno: resta il titolo con una riga sotto, e il contenuto usa quasi tutta la larghezza dello schermo.
+- La pagina si adatta allo schermo del telefono e del tablet: lo schema diventa una striscia in basso, con la tensione e i punti di guasto scritti in verticale per far posto agli oggetti; la finestra di un oggetto sale dal basso. Fino a 760 px di larghezza i moduli non hanno il riquadro esterno: resta il titolo con una riga sotto, e il contenuto usa quasi tutta la larghezza dello schermo. Le schede dei moduli scorrono di lato: una sfumatura a destra indica che ce ne sono altre.
 - Il tema chiaro o scuro segue l'impostazione del sistema operativo.
 
 ## Salvare il lavoro
